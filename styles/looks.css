@@ -1,0 +1,307 @@
+/*
+ * Looks (`look` option). Each look is a preset of the other look options (see `LOOKS` in
+ * internal/theme.ts) plus the styling below. `classic` is the base styling and needs no overrides.
+ *
+ * Selectors repeat `.il-layout` / the layout class so they win over layouts.css regardless of
+ * stylesheet order.
+ */
+
+/* ---------- bold: keynote style, heavy uppercase type, accent bars ---------- */
+
+.il-look-bold.slidev-layout :is(h1, h2, h3) {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.il-look-bold.slidev-layout h1 {
+  font-size: calc(var(--il-size-h1) * 1.1);
+}
+
+/* Short accent bar under the title of content slides */
+.il-look-bold.il-layout:is(
+    .il-agenda,
+    .il-compare,
+    .il-default,
+    .il-figure,
+    .il-grid,
+    .il-people,
+    .il-references,
+    .il-split,
+    .il-two-cols,
+    .il-two-cols-header
+  )
+  h1::after {
+  background: var(--il-accent);
+  content: "";
+  display: block;
+  height: 6px;
+  margin-top: 0.35em;
+  width: 64px;
+}
+
+.il-look-bold.il-layout:is(.il-appendix, .il-cover, .il-end, .il-section, .il-statement) h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/*
+ * Outlined section numbers. The stroke is painted under a background-colored fill, which hides
+ * the inner half of the stroke and the overlapping contours of the variable font
+ */
+.il-look-bold.il-layout.il-section .il-section-number {
+  -webkit-text-stroke: 4px var(--il-heading);
+  color: var(--il-bg);
+  paint-order: stroke fill;
+}
+
+/* Over a photo there is no flat background to fill with: a thin outline only */
+.il-look-bold.il-layout.il-section.il-surface-image .il-section-number {
+  -webkit-text-stroke-width: 2px;
+  color: transparent;
+}
+
+.il-look-bold.slidev-layout ul > li::before {
+  height: 0.45em;
+  top: calc(0.5lh - 0.225em);
+  width: 0.45em;
+}
+
+/* ---------- minimal: monochrome, light Montserrat, hairlines instead of fills ---------- */
+
+.il-look-minimal.slidev-layout :is(h1, h2, h3) {
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.il-look-minimal.slidev-layout h1 {
+  font-size: calc(var(--il-size-h1) * 1.1);
+}
+
+/* Display type: very light */
+.il-look-minimal.il-layout:is(
+    .il-appendix,
+    .il-cover,
+    .il-end,
+    .il-fact,
+    .il-section,
+    .il-statement
+  )
+  h1 {
+  font-weight: 250;
+  letter-spacing: -0.03em;
+}
+
+.il-look-minimal.slidev-layout :is(.il-kicker, h5, h6) {
+  color: var(--il-muted);
+  font-weight: 500;
+}
+
+/* Dashes instead of squares */
+.il-look-minimal.slidev-layout ul > li::before {
+  background: var(--il-muted);
+  height: 1px;
+  top: calc(0.5lh - 0.5px);
+  width: 0.55em;
+}
+
+.il-look-minimal.slidev-layout ol > li::marker {
+  color: var(--il-muted);
+  font-weight: 400;
+}
+
+.il-look-minimal.il-layout.il-section .il-section-number {
+  color: var(--il-muted);
+  font-weight: 200;
+}
+
+/* Hairline outlines instead of fills, thin rules */
+.il-look-minimal .il-card-panel,
+.il-look-minimal .il-compare-panel.il-emphasis {
+  background: transparent;
+  border: var(--il-rule) solid var(--il-heading);
+}
+
+.il-look-minimal .il-callout,
+.il-look-minimal .il-stat {
+  border-top-width: var(--il-rule);
+}
+
+.il-look-minimal .il-stat-value,
+.il-look-minimal.il-layout.il-fact h1 {
+  font-weight: 250;
+}
+
+.il-look-minimal.il-layout blockquote.il-quote-text {
+  font-weight: 300;
+}
+
+/* ---------- swiss: International Typographic Style ---------- */
+
+/* Heavy, tightly set, lowercase titles at extreme size contrast */
+.il-look-swiss.slidev-layout :is(h1, h2, h3) {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.il-look-swiss.slidev-layout h1 {
+  font-size: calc(var(--il-size-h1) * 1.6);
+  text-transform: lowercase;
+}
+
+.il-look-swiss.il-layout:is(.il-appendix, .il-end, .il-section, .il-statement) h1 {
+  font-size: calc(var(--il-size-display) * 1.7);
+  letter-spacing: -0.06em;
+  line-height: 0.88;
+}
+
+.il-look-swiss.il-layout.il-cover h1 {
+  font-size: calc(var(--il-size-display) * 1.6);
+  letter-spacing: -0.06em;
+  line-height: 0.88;
+}
+
+/* Thick rule above the title of content slides */
+.il-look-swiss.il-layout:is(
+    .il-agenda,
+    .il-compare,
+    .il-default,
+    .il-figure,
+    .il-grid,
+    .il-people,
+    .il-references,
+    .il-split,
+    .il-two-cols,
+    .il-two-cols-header
+  )
+  h1 {
+  border-top: 6px solid var(--il-heading);
+  padding-top: 0.25em;
+}
+
+/* Default slides use an asymmetric grid: title across, label in the narrow column, body wide */
+.il-look-swiss.il-layout.il-default {
+  align-content: start;
+  column-gap: var(--il-gap);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+}
+
+.il-look-swiss.il-layout.il-default > * {
+  grid-column: 2;
+}
+
+.il-look-swiss.il-layout.il-default > h1 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.il-look-swiss.il-layout.il-default > :is(.il-kicker, h5, h6) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* Labels: small bold sentence case instead of tracked capitals */
+.il-look-swiss.slidev-layout :is(.il-kicker, h5, h6) {
+  color: var(--il-heading);
+  font-family: var(--il-font-body);
+  font-size: var(--il-size-small);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Lists without markers, separated by hairlines */
+.il-look-swiss.slidev-layout ul:not([class]) {
+  padding-left: 0;
+}
+
+.il-look-swiss.slidev-layout ul:not([class]) > li {
+  border-top: var(--il-rule) solid var(--il-rule-color);
+  margin: 0;
+  padding: 0.3em 0;
+}
+
+.il-look-swiss.slidev-layout ul:not([class]) > li::before {
+  display: none;
+}
+
+/* Solid block above the cover title */
+.il-look-swiss.il-layout.il-cover .il-cover-main::before {
+  background: var(--il-heading);
+  content: "";
+  display: block;
+  height: 22px;
+  margin-bottom: 28px;
+  width: 36%;
+}
+
+/*
+ * Section: title at the top, a gigantic numeral bleeding off the right edge. It sits on the footer
+ * line (above the per-slide references) so it never covers the page number or citations
+ */
+.il-look-swiss.il-layout.il-section {
+  align-items: flex-start;
+}
+
+.il-look-swiss.il-layout.il-section .il-section-number {
+  bottom: calc(var(--il-refs-height, 0px) + 30px - 0.2em);
+  color: var(--il-heading);
+  font-size: calc(var(--il-size-huge) * 3.4);
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  position: absolute;
+  right: -0.05em;
+}
+
+.il-look-swiss.il-mirrored.il-section .il-section-number {
+  left: -0.05em;
+  right: auto;
+}
+
+/* Cards are solid blocks: Illini Blue, or Altgeld on dark slides */
+.il-look-swiss .il-card-panel {
+  --il-accent: var(--il-accent-dark);
+  --il-accent-text: var(--il-accent-text-dark);
+  --il-fg: #ffffff;
+  --il-heading: #ffffff;
+  --il-muted: #aab6c8;
+  --il-panel: rgb(255 255 255 / 7%);
+  --il-panel-strong: rgb(255 255 255 / 14%);
+  --il-rule-color: rgb(255 255 255 / 18%);
+  background: var(--il-blue);
+  color: var(--il-fg);
+}
+
+html.dark .il-look-swiss:not(.il-schema-light, .il-surface-orange) .il-card-panel,
+.il-look-swiss.il-schema-dark:not(.il-surface-orange) .il-card-panel,
+.il-look-swiss.il-surface-blue .il-card-panel {
+  --il-accent: #ffffff;
+  --il-accent-text: #ffffff;
+  --il-muted: rgb(255 255 255 / 95%);
+  --il-panel: rgb(11 26 49 / 12%);
+  --il-panel-strong: rgb(11 26 49 / 20%);
+  --il-rule-color: rgb(255 255 255 / 35%);
+  background: var(--il-altgeld);
+}
+
+/* Thick rules on stats and callouts, heavy numbers */
+.il-look-swiss .il-callout,
+.il-look-swiss .il-stat {
+  border-top-width: 6px;
+}
+
+.il-look-swiss .il-stat-value {
+  font-size: calc(var(--il-size-display) * 1.4);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+/* Large, heavy page numbers */
+.il-look-swiss .il-footer-page {
+  font-size: calc(var(--il-size-h3) * 1.2);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}

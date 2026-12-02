@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="323.07999"
+   height="466.66666"
+   viewBox="0 0 323.07999 466.66666"
+   sodipodi:docname="Illinois_logo_reversed_orange_rgb.eps"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050">
+    <inkscape:page
+       x="0"
+       y="0"
+       inkscape:label="1"
+       id="page1"
+       width="323.07999"
+       height="466.66666"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <g
+     id="g1"
+     inkscape:groupmode="layer"
+     inkscape:label="1">
+    <g
+       id="group-R5">
+      <path
+         id="path2"
+         d="M 2423.06,2557.69 V 3500 H -0.00390625 V 2557.69 H 538.469 V 942.32 H -0.00390625 V 0 L 2423.06,0 v 942.32 h -538.44 v 1615.37 h 538.44 z M 1884.62,807.691 h 403.85 V 134.629 H 134.582 v 673.062 h 403.887 c 74.281,0 134.586,60.301 134.586,134.629 v 1615.37 c 0,74.37 -60.305,134.63 -134.586,134.63 H 134.582 v 673.05 H 2288.47 v -673.05 h -403.85 c -74.37,0 -134.62,-60.26 -134.62,-134.63 V 942.32 c 0,-74.328 60.25,-134.629 134.62,-134.629 v 0"
+         style="fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         transform="matrix(0.13333333,0,0,-0.13333333,0,466.66667)" />
+      <path
+         id="path3"
+         d="m 1884.62,2692.32 h 403.85 v 673.05 H 134.582 v -673.05 h 403.887 c 74.281,0 134.586,-60.26 134.586,-134.63 V 942.32 c 0,-74.328 -60.305,-134.629 -134.586,-134.629 H 134.582 V 134.629 H 2288.47 v 673.062 h -403.85 c -74.37,0 -134.62,60.301 -134.62,134.629 v 1615.37 c 0,74.37 60.25,134.63 134.62,134.63 v 0"
+         style="fill:#ff5f05;fill-opacity:1;fill-rule:nonzero;stroke:none"
+         transform="matrix(0.13333333,0,0,-0.13333333,0,466.66667)" />
+    </g>
+  </g>
+</svg>

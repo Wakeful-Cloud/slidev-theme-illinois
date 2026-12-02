@@ -1,0 +1,45 @@
+MIT License
+
+Copyright (c) 2026 Wakeful Cloud
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+EXCLUSIONS
+
+The MIT License above does not apply to the following material, which is
+included for convenience and remains subject to its owners' terms:
+
+1. University of Illinois marks. The files in `assets/logos/` (the Block I,
+   the Illinois wordmarks and their color variants) are trademarks of the
+   Board of Trustees of the University of Illinois. No license to these marks
+   is granted. Their use is governed by the University of Illinois brand
+   guidelines (https://brand.illinois.edu).
+
+2. Screenshots. The images in `docs/screenshots/` show the marks above and a
+   third-party photograph (from https://github.com/slidevjs/slidev-covers,
+   originally published on Unsplash under the Unsplash License).
+
+Third-party software and data used by this theme are not part of this
+repository and are distributed under their own licenses, including the
+npm dependencies listed in `package.json` (e.g. the bundled fonts under the
+SIL Open Font License 1.1) and the Citation Style Language styles and locales
+downloaded at runtime from https://github.com/citation-style-language
+(CC BY-SA 3.0).

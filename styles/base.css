@@ -1,0 +1,309 @@
+/*
+ * Base typography. Applies to every `.slidev-layout`, including Slidev's built-in layouts
+ * (center, full, none, iframe, ...), so the whole deck reads as one system.
+ */
+
+.slidev-page {
+  background: var(--il-bg);
+}
+
+/*
+ * Slidev paints the slide box grey (#121212) in dark mode, which shows through mid-transition
+ * (e.g. halfway through a fade). Use the deck background instead. `!important` because Slidev's
+ * scoped, dark-mode rule is more specific than any theme selector.
+ */
+.slidev-slide-content {
+  background: var(--slidev-slide-container-background) !important;
+}
+
+.slidev-layout {
+  background: var(--il-bg);
+  box-sizing: border-box;
+  color: var(--il-fg);
+  font-family: var(--il-font-body);
+  font-feature-settings: "kern", "liga";
+  font-size: var(--il-size-body);
+  height: 100%;
+  line-height: var(--il-leading);
+  overflow: hidden;
+  padding: var(--il-pad-y) var(--il-pad-x) calc(var(--il-pad-y) + var(--il-refs-height, 0px));
+  position: relative;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  pre,
+  code {
+    user-select: text;
+  }
+
+  /* Headings */
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--il-heading);
+    font-family: var(--il-font-display);
+    font-weight: 650;
+    letter-spacing: -0.018em;
+    line-height: 1.15;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--il-size-h1);
+    margin-bottom: 0.7em;
+  }
+
+  h2 {
+    font-size: var(--il-size-h2);
+    margin: 1.1em 0 0.45em;
+  }
+
+  h3 {
+    font-size: var(--il-size-h3);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 1em 0 0.35em;
+  }
+
+  h4 {
+    font-size: var(--il-size-body);
+    font-weight: 600;
+    letter-spacing: 0;
+    margin: 1em 0 0.3em;
+  }
+
+  h5,
+  h6,
+  .il-kicker {
+    color: var(--il-accent-text);
+    font-family: var(--il-font-display);
+    font-size: var(--il-size-tiny);
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    line-height: 1.3;
+    margin: 0 0 0.9em;
+    text-transform: uppercase;
+  }
+
+  h1 + h2,
+  h1 + h3 {
+    color: var(--il-muted);
+    font-family: var(--il-font-body);
+    font-weight: 400;
+    letter-spacing: 0;
+    margin-top: -0.35em;
+  }
+
+  :is(h1, h2, h3, h4):first-child {
+    margin-top: 0;
+  }
+
+  /* Text */
+
+  p {
+    margin: 0 0 0.75em;
+    text-wrap: pretty;
+  }
+
+  strong,
+  b {
+    font-weight: 650;
+  }
+
+  em,
+  i {
+    font-style: italic;
+  }
+
+  small,
+  .il-small {
+    font-size: var(--il-size-small);
+  }
+
+  /* Larger, muted introductory paragraph */
+  .il-lead {
+    color: var(--il-muted);
+    font-size: calc(var(--il-size-body) * 1.15);
+    line-height: 1.4;
+  }
+
+  mark {
+    background: color-mix(in srgb, var(--il-accent) 28%, transparent);
+    border-radius: min(var(--il-radius), 2px);
+    box-decoration-break: clone;
+    color: inherit;
+    padding: 0 0.15em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--il-accent);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+    transition: color 0.15s;
+  }
+
+  a:hover {
+    color: var(--il-accent-text);
+  }
+
+  hr {
+    border: 0;
+    border-top: var(--il-rule) solid var(--il-rule-color);
+    margin: 1.2em 0;
+  }
+
+  /* Lists */
+
+  ul,
+  ol {
+    margin: 0 0 0.8em;
+    padding-left: 1.15em;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  ul > li {
+    position: relative;
+  }
+
+  ul > li::before {
+    background: var(--il-accent);
+    content: "";
+    height: 0.36em;
+    left: -1.05em;
+    position: absolute;
+    top: calc(0.5lh - 0.18em);
+    width: 0.36em;
+  }
+
+  ul ul > li::before {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--il-muted);
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  ol > li::marker {
+    color: var(--il-accent-text);
+    font-family: var(--il-font-display);
+    font-size: 0.82em;
+    font-weight: 650;
+  }
+
+  li {
+    margin: 0 0 0.35em;
+    padding-left: 0.15em;
+  }
+
+  li > ul,
+  li > ol {
+    font-size: 0.92em;
+    margin: 0.3em 0 0.2em;
+  }
+
+  /* Tables: hairline rules, no boxes */
+
+  table {
+    border-collapse: collapse;
+    font-size: var(--il-size-small);
+    font-variant-numeric: tabular-nums;
+    margin: 0.4em 0 1em;
+    width: 100%;
+  }
+
+  thead th {
+    border-bottom: 1.5px solid var(--il-heading);
+    color: var(--il-heading);
+    font-family: var(--il-font-display);
+    font-size: 0.86em;
+    font-weight: 650;
+    text-align: left;
+  }
+
+  td,
+  th {
+    padding: 0.5em 0.9em 0.5em 0;
+    vertical-align: top;
+  }
+
+  tbody tr {
+    border-bottom: var(--il-rule) solid var(--il-rule-color);
+  }
+
+  /* Quotes */
+
+  blockquote {
+    border-left: 3px solid var(--il-accent);
+    color: var(--il-fg);
+    font-size: 1.02em;
+    margin: 0.6em 0 1em;
+    padding: 0.1em 0 0.1em 1em;
+  }
+
+  blockquote > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* Code */
+
+  code {
+    font-family: var(--il-font-mono);
+  }
+
+  :not(pre) > code {
+    background: var(--il-panel-strong);
+    border-radius: min(var(--il-radius), 3px);
+    font-size: 0.8em;
+    font-weight: 500;
+    padding: 0.06em 0.28em;
+  }
+
+  pre,
+  .slidev-code {
+    border-radius: var(--il-radius);
+  }
+
+  .slidev-code-wrapper {
+    margin: 0.5em 0 1em;
+  }
+
+  kbd {
+    background: var(--il-panel);
+    border: 1px solid var(--il-rule-color);
+    border-bottom-width: 2px;
+    border-radius: min(var(--il-radius), 4px);
+    font-family: var(--il-font-mono);
+    font-size: 0.78em;
+    padding: 0.05em 0.35em;
+  }
+
+  /* Media */
+
+  img,
+  video {
+    max-width: 100%;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    color: var(--il-muted);
+    font-size: var(--il-size-small);
+    margin-top: 0.6em;
+  }
+
+  .katex {
+    font-size: 1.05em;
+  }
+}

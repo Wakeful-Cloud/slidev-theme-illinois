@@ -1,0 +1,1242 @@
+/* Layout-specific styles. Every theme layout root is `.slidev-layout.il-layout.il-<name>`. */
+
+.il-layout {
+  isolation: isolate;
+}
+
+/* Background image scrim (any layout with `background:`) */
+.il-scrim {
+  background: linear-gradient(
+    100deg,
+    rgb(11 26 49 / 82%) 0%,
+    rgb(11 26 49 / 55%) 60%,
+    rgb(11 26 49 / 35%) 100%
+  );
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+/*
+ * Background patterns (`pattern` option) of cover, section and end slides: a band on the right
+ * that fades towards the content (on the left in mirrored layouts)
+ */
+.il-pattern {
+  --il-pattern-color: color-mix(in srgb, var(--il-accent) 42%, transparent);
+  bottom: 0;
+  mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 55%) 40%, transparent 100%);
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 42%;
+  z-index: -1;
+}
+
+.il-mirrored .il-pattern {
+  left: 0;
+  mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 55%) 40%, transparent 100%);
+  right: auto;
+}
+
+/* Ascending lines (45 degrees, rising to the right, per the brand guidelines) */
+.il-pattern-lines {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 12px,
+    var(--il-pattern-color) 12px 13.5px
+  );
+}
+
+.il-pattern-dots {
+  background-image: radial-gradient(circle, var(--il-pattern-color) 1.8px, transparent 2.2px);
+  background-size: 16px 16px;
+}
+
+.il-pattern-grid {
+  background-image:
+    linear-gradient(var(--il-pattern-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--il-pattern-color) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Shared header block for layouts with a header above a body */
+.il-header {
+  flex: none;
+}
+
+.il-header > :last-child {
+  margin-bottom: 0.65em;
+}
+
+.il-cols {
+  display: grid;
+  gap: var(--il-gap);
+}
+
+.il-col {
+  min-width: 0;
+}
+
+.il-col > :first-child {
+  margin-top: 0;
+}
+
+/* ---------- center ---------- */
+
+.il-center {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.il-center-body {
+  max-width: 85%;
+}
+
+/* ---------- cover ---------- */
+
+.il-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+}
+
+.il-cover.il-cover-has-image {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+}
+
+.il-cover-content {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: var(--il-pad-y) var(--il-pad-x);
+}
+
+.il-cover-media {
+  background-position: center;
+  background-size: cover;
+}
+
+.il-lockup {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: 18px;
+  min-height: 36px;
+}
+
+.il-lockup-mark {
+  display: block;
+  width: auto;
+}
+
+.il-mark-wordmark {
+  height: 30px;
+}
+
+.il-mark-formal {
+  height: 46px;
+}
+
+.il-mark-block-i {
+  height: 46px;
+}
+
+.il-mark-vertical {
+  height: 64px;
+}
+
+/* Unit name: plain text on the far side of the header, not styled like a wordmark */
+.il-lockup-unit {
+  color: var(--il-muted);
+  font-size: var(--il-size-small);
+  line-height: 1.3;
+  margin-left: auto;
+  max-width: 22em;
+  text-align: right;
+}
+
+/* Official unit wordmarks are wider than the Illinois wordmark */
+.il-lockup-unit-logo img {
+  height: 40px;
+  max-width: 420px;
+}
+
+.il-cover-main {
+  margin: auto 0;
+  max-width: 82%;
+  padding: 1em 0;
+}
+
+.il-cover-has-image .il-cover-main {
+  max-width: none;
+}
+
+.il-layout.il-cover h1 {
+  font-size: var(--il-size-display);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.04;
+  margin-bottom: 0.3em;
+}
+
+.il-layout.il-cover h1 + p {
+  color: var(--il-muted);
+  font-size: calc(var(--il-size-body) * 1.2);
+  line-height: 1.35;
+  max-width: 34em;
+}
+
+.il-cover-meta {
+  align-items: last baseline;
+  border-top: var(--il-rule) solid var(--il-rule-color);
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  padding-top: 18px;
+}
+
+.il-layout ul.il-cover-authors {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--il-size-small);
+  gap: 8px 32px;
+  line-height: 1.3;
+  margin: 0;
+  padding: 0;
+}
+
+.il-layout ul.il-cover-authors > li {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.il-layout ul.il-cover-authors > li::before {
+  display: none;
+}
+
+.il-cover-author {
+  color: var(--il-heading);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.il-cover-affiliation,
+.il-cover-email {
+  color: var(--il-muted);
+}
+
+.il-cover-event {
+  color: var(--il-muted);
+  font-size: var(--il-size-small);
+  margin: 0;
+}
+
+.il-dot {
+  margin: 0 0.45em;
+}
+
+.il-logo-row {
+  align-items: center;
+  align-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  margin-left: auto;
+}
+
+/* ---------- section ---------- */
+
+.il-section {
+  align-items: flex-end;
+  display: flex;
+}
+
+.il-section .il-pattern {
+  --il-pattern-color: color-mix(in srgb, var(--il-heading) 14%, transparent);
+  width: 46%;
+}
+
+.il-section-body {
+  margin-bottom: 4%;
+  max-width: 82%;
+}
+
+.il-section-number {
+  color: var(--il-accent);
+  display: block;
+  font-family: var(--il-font-display);
+  font-size: var(--il-size-huge);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  margin-bottom: 0.12em;
+}
+
+.il-layout.il-section h1 {
+  font-size: var(--il-size-display);
+  font-weight: 700;
+  letter-spacing: -0.026em;
+  line-height: 1.05;
+  margin-bottom: 0.25em;
+}
+
+.il-layout.il-section h1 + p {
+  color: var(--il-muted);
+  font-size: calc(var(--il-size-body) * 1.15);
+}
+
+/* ---------- agenda ---------- */
+
+.il-agenda {
+  display: flex;
+  flex-direction: column;
+}
+
+.il-layout ol.il-agenda-list {
+  list-style: none;
+  margin: 0.2em 0 0;
+  padding: 0;
+}
+
+.il-layout ol.il-agenda-list > li {
+  align-items: baseline;
+  border-top: var(--il-rule) solid var(--il-rule-color);
+  display: flex;
+  gap: 1.2em;
+  margin: 0;
+  padding: 0.5em 0;
+  transition: opacity 0.2s;
+}
+
+.il-layout ol.il-agenda-list > li:last-child {
+  border-bottom: var(--il-rule) solid var(--il-rule-color);
+}
+
+.il-agenda-number {
+  color: var(--il-accent-text);
+  font-family: var(--il-font-display);
+  font-size: var(--il-size-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  min-width: 1.8em;
+}
+
+.il-agenda-title {
+  color: var(--il-heading);
+  font-family: var(--il-font-display);
+  font-size: var(--il-size-h3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.il-agenda-has-current > li:not(.il-current) {
+  opacity: 0.45;
+}
+
+.il-layout ol.il-agenda-list > li.il-current {
+  border-top: 2px solid var(--il-accent);
+}
+
+/* ---------- two-cols / two-cols-header / compare ---------- */
+
+.il-two-cols .il-cols {
+  height: 100%;
+}
+
+.il-two-cols-header,
+.il-compare,
+.il-people,
+.il-references,
+.il-figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.il-two-cols-header .il-cols {
+  flex: 1;
+  min-height: 0;
+}
+
+/* The emphasized panel is filled, the other one outlined */
+.il-compare-panel {
+  border: var(--il-rule) solid var(--il-rule-color);
+  border-radius: var(--il-radius);
+  min-width: 0;
+  padding: 18px 22px;
+}
+
+.il-compare-panel.il-emphasis {
+  background: var(--il-panel);
+  border-color: transparent;
+}
+
+.il-compare-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.il-layout .il-compare-label {
+  color: var(--il-muted);
+  font-family: var(--il-font-display);
+  font-size: var(--il-size-tiny);
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  margin: 0 0 0.7em;
+  text-transform: uppercase;
+}
+
+.il-layout .il-emphasis .il-compare-label {
+  color: var(--il-accent-text);
+}
+
+/* ---------- grid ---------- */
+
+.il-grid-body {
+  align-content: start;
+  display: grid;
+  gap: var(--il-gap) calc(var(--il-gap) * 0.75);
+}
+
+.il-grid-body > * {
+  margin: 0;
+  min-width: 0;
+}
+
+.il-grid-body > :is(h1, h2, h5, h6, .il-kicker, .il-lead, .il-span-all) {
+  grid-column: 1 / -1;
+}
+
+.il-layout .il-grid-body > h1 {
+  margin-bottom: 0;
+}
+
+.il-layout .il-grid-body > :is(.il-kicker, h5, h6) {
+  margin-bottom: calc(var(--il-gap) * -1 + 0.5em);
+}
+
+/* ---------- media-left / media-right / image-left / image-right / iframe-left / iframe-right ---------- */
+
+.il-layout.il-split {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  padding: 0;
+}
+
+.il-split-content {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--il-pad-y) var(--il-gap) calc(var(--il-pad-y) + var(--il-refs-height, 0px))
+    var(--il-pad-x);
+}
+
+.il-split-left .il-split-content {
+  padding-left: var(--il-gap);
+  padding-right: var(--il-pad-x);
+}
+
+.il-split-left .il-split-media {
+  order: -1;
+}
+
+.il-split-media {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Panel holding the media (or the `::media::` slot) and the caption */
+.il-split-panel {
+  background: var(--il-panel);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.il-split-panel > :is(iframe, img, video) {
+  border: 0;
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.il-fit-contain {
+  object-fit: contain;
+}
+
+.il-fit-cover {
+  object-fit: cover;
+}
+
+/* Caption over the bottom of an image, video or iframe */
+.il-split-caption {
+  background: linear-gradient(transparent, rgb(11 26 49 / 88%) 70%);
+  bottom: 0;
+  color: #fff;
+  font-size: var(--il-size-tiny);
+  left: 0;
+  line-height: 1.35;
+  margin: 0;
+  padding: 28px 16px 10px;
+  position: absolute;
+  right: 0;
+  text-shadow: 0 1px 2px rgb(11 26 49 / 60%);
+}
+
+/* Slot content (code, diagrams, ...): centered, with a small caption underneath */
+.il-split-slot .il-split-panel {
+  --slidev-code-background: transparent;
+  --slidev-code-padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--il-pad-y) var(--il-gap);
+}
+
+/* On orange and photo panels, code keeps its own background so the highlighting stays readable */
+.il-split-slot:is(.il-surface-image, .il-surface-orange) .il-split-panel {
+  --slidev-code-background: var(--il-code-bg);
+  --slidev-code-padding: 12px 16px;
+}
+
+/* Separated from the slot content by a rule, like the `figure` layout's caption */
+.il-split-slot .il-split-caption {
+  background: none;
+  border-top: var(--il-rule) solid var(--il-rule-color);
+  color: var(--il-muted);
+  font-size: var(--il-size-tiny);
+  margin-top: 1.2em;
+  padding: 0.7em 0 0;
+  position: static;
+  text-shadow: none;
+}
+
+/* Inset: the media sits inside the slide margins with rounded corners */
+.il-split-inset .il-split-media {
+  justify-content: center;
+  margin: var(--il-pad-y) var(--il-pad-x) calc(var(--il-pad-y) + 4px + var(--il-refs-height, 0px)) 0;
+}
+
+.il-split-inset.il-split-left .il-split-media {
+  margin: var(--il-pad-y) 0 calc(var(--il-pad-y) + 4px + var(--il-refs-height, 0px)) var(--il-pad-x);
+}
+
+.il-split-inset .il-split-panel {
+  border-radius: var(--il-radius);
+}
+
+/* Inset slot content: the panel fits its content */
+.il-split-inset.il-split-slot .il-split-panel {
+  flex: none;
+  max-height: 100%;
+  padding: 14px 18px;
+}
+
+/* No extra space around a code block on top of the panel's padding */
+.il-split-slot .il-split-panel .slidev-code-wrapper {
+  margin: 0;
+}
+
+/* ---------- image ---------- */
+
+.il-layout.il-image {
+  padding: 0;
+}
+
+.il-image-media {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+  z-index: -2;
+}
+
+.il-image-scrim {
+  background: linear-gradient(
+    to top,
+    rgb(11 26 49 / 88%) 0%,
+    rgb(11 26 49 / 40%) 42%,
+    transparent 72%
+  );
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.il-position-top-left .il-image-scrim,
+.il-position-top-right .il-image-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgb(11 26 49 / 88%) 0%,
+    rgb(11 26 49 / 40%) 42%,
+    transparent 72%
+  );
+}
+
+.il-position-center .il-image-scrim,
+.il-scrim-full .il-image-scrim {
+  background: rgb(11 26 49 / 58%);
+}
+
+.il-scrim-none .il-image-scrim {
+  display: none;
+}
+
+.il-image-content {
+  display: flex;
+  flex-direction: column;
+  inset: var(--il-pad-y) var(--il-pad-x);
+  justify-content: flex-end;
+  max-width: 64%;
+  position: absolute;
+}
+
+.il-position-top-left .il-image-content,
+.il-position-top-right .il-image-content {
+  justify-content: flex-start;
+}
+
+.il-position-top-right .il-image-content,
+.il-position-bottom-right .il-image-content {
+  left: auto;
+  text-align: right;
+}
+
+.il-position-center .il-image-content {
+  justify-content: center;
+  max-width: none;
+  text-align: center;
+}
+
+.il-image-content > :last-child {
+  margin-bottom: 0;
+}
+
+.il-layout.il-image h1 {
+  font-size: calc(var(--il-size-display) * 0.85);
+  font-weight: 700;
+  line-height: 1.06;
+}
+
+.il-image-caption {
+  bottom: 12px;
+  color: rgb(255 255 255 / 75%);
+  font-size: var(--il-size-tiny);
+  margin: 0;
+  position: absolute;
+  right: 18px;
+  text-shadow: 0 1px 2px rgb(11 26 49 / 80%);
+}
+
+/* ---------- figure ---------- */
+
+.il-figure-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+  min-height: 0;
+}
+
+.il-figure-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.il-figure-main > :is(h1, h2, h3, h5, h6) {
+  flex: none;
+}
+
+.il-figure-main > :not(h1, h2, h3, h5, h6) {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  margin: 0;
+  min-height: 0;
+}
+
+.il-figure-main :is(img, svg),
+.il-figure-image {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.il-figure-image {
+  flex: 1;
+  min-height: 0;
+}
+
+.il-layout .il-figure-caption {
+  border-top: var(--il-rule) solid var(--il-rule-color);
+  color: var(--il-muted);
+  display: flex;
+  flex: none;
+  font-size: var(--il-size-small);
+  gap: 2em;
+  justify-content: space-between;
+  margin-top: 0.7em;
+  padding-top: 0.55em;
+}
+
+.il-figure-caption > :not(.il-figure-source) {
+  color: var(--il-fg);
+}
+
+.il-figure-caption p {
+  margin: 0;
+}
+
+.il-figure-source {
+  font-size: var(--il-size-tiny);
+  margin-left: auto;
+  text-align: right;
+}
+
+/* ---------- statement ---------- */
+
+.il-statement {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.il-statement-body {
+  max-width: 90%;
+}
+
+.il-statement.il-centered {
+  align-items: center;
+  text-align: center;
+}
+
+.il-layout.il-statement h1 {
+  font-size: var(--il-size-display);
+  font-weight: 650;
+  letter-spacing: -0.026em;
+  line-height: 1.1;
+  margin-bottom: 0.4em;
+}
+
+.il-layout.il-statement :is(h1, h2) :is(strong, em, mark) {
+  background: none;
+  color: var(--il-accent);
+  font-style: normal;
+  font-weight: inherit;
+}
+
+.il-layout.il-statement h1 ~ p {
+  color: var(--il-muted);
+  font-size: calc(var(--il-size-body) * 1.2);
+  max-width: 38em;
+}
+
+/* ---------- quote ---------- */
+
+.il-quote {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.il-quote-body {
+  margin: 0;
+  max-width: 86%;
+}
+
+.il-quote-mark {
+  color: var(--il-accent);
+  display: block;
+  font-family: var(--il-font-display);
+  font-size: var(--il-size-huge);
+  font-weight: 700;
+  height: 0.42em;
+  line-height: 0.85;
+}
+
+.il-layout blockquote.il-quote-text {
+  border: 0;
+  color: var(--il-heading);
+  font-family: var(--il-font-display);
+  font-size: calc(var(--il-size-h1) * 0.92);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.32;
+  margin: 0;
+  padding: 0;
+}
+
+.il-quote-text p {
+  margin: 0 0 0.4em;
+}
+
+.il-layout .il-quote-attribution {
+  color: var(--il-muted);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--il-size-small);
+  gap: 2px;
+  margin-top: 1.3em;
+}
+
+.il-quote-attribution::before {
+  background: var(--il-accent);
+  content: "";
+  height: 2px;
+  margin-bottom: 12px;
+  width: 36px;
+}
+
+.il-quote-author {
+  color: var(--il-heading);
+  font-weight: 650;
+}
+
+/* ---------- fact ---------- */
+
+.il-fact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.il-fact-body {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--il-gap) calc(var(--il-gap) * 1.4);
+}
+
+.il-fact-body > :not(.il-stat) {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.il-fact-body > .il-stat {
+  flex: 1 1 0;
+}
+
+.il-layout.il-fact h1 {
+  color: var(--il-accent);
+  font-size: var(--il-size-huge);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  margin-bottom: -0.15em;
+}
+
+.il-layout.il-fact h1 + p {
+  color: var(--il-heading);
+  font-size: calc(var(--il-size-body) * 1.3);
+  line-height: 1.3;
+  max-width: 26em;
+}
+
+.il-fact .il-stat-value {
+  font-size: calc(var(--il-size-huge) * 0.72);
+}
+
+/* ---------- people ---------- */
+
+.il-layout ul.il-people-list {
+  align-content: start;
+  display: grid;
+  gap: var(--il-gap) calc(var(--il-gap) * 0.8);
+  margin: 0.3em 0 0;
+  padding: 0;
+}
+
+.il-layout ul.il-people-list > li {
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.il-layout ul.il-people-list > li::before {
+  display: none;
+}
+
+.il-person-photo {
+  aspect-ratio: 1;
+  background: var(--il-panel-strong);
+  border-radius: var(--il-radius);
+  display: grid;
+  margin-bottom: 12px;
+  overflow: hidden;
+  place-items: center;
+  width: min(100%, 190px);
+}
+
+.il-person-photo img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.il-person-initials {
+  color: var(--il-muted);
+  font-family: var(--il-font-display);
+  font-size: var(--il-size-h1);
+  font-weight: 600;
+}
+
+.il-layout .il-person-name {
+  color: var(--il-heading);
+  display: block;
+  font-family: var(--il-font-display);
+  font-size: var(--il-size-body);
+  font-weight: 650;
+  line-height: 1.25;
+  margin: 0;
+  text-decoration: none;
+}
+
+.il-layout .il-person-role,
+.il-layout .il-person-affiliation {
+  font-size: var(--il-size-small);
+  line-height: 1.3;
+  margin: 0.15em 0 0;
+}
+
+.il-layout .il-person-affiliation {
+  color: var(--il-muted);
+}
+
+/* ---------- references ---------- */
+
+.il-references-list {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---------- canvas ---------- */
+
+/* Dot grid (one dot every 20px, aligned to the slide edges) for placing elements by hand */
+.il-canvas-guides {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--il-muted) 50%, transparent) 1.2px,
+    transparent 1.6px
+  );
+  background-position: -10px -10px;
+  background-size: 20px 20px;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+/* ---------- appendix ---------- */
+
+.il-appendix {
+  align-items: flex-end;
+  display: flex;
+}
+
+.il-appendix-body {
+  margin-bottom: 4%;
+}
+
+.il-layout.il-appendix h1 {
+  font-size: var(--il-size-display);
+  font-weight: 700;
+  letter-spacing: -0.026em;
+  margin-bottom: 0.25em;
+}
+
+.il-layout.il-appendix h1 + p {
+  color: var(--il-muted);
+}
+
+/* ---------- end ---------- */
+
+.il-end {
+  display: flex;
+  flex-direction: column;
+}
+
+.il-end-main {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: calc(var(--il-gap) * 1.5);
+  min-height: 0;
+}
+
+.il-end-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.il-layout.il-end h1 {
+  font-size: var(--il-size-display);
+  font-weight: 700;
+  letter-spacing: -0.026em;
+  line-height: 1.05;
+  margin-bottom: 0.3em;
+}
+
+.il-layout.il-end h1 ~ :is(p, ul) {
+  color: var(--il-fg);
+}
+
+.il-end-qr {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.il-end-qr .il-qr {
+  border-radius: var(--il-radius);
+}
+
+.il-layout .il-end-qr figcaption {
+  color: var(--il-muted);
+  font-size: var(--il-size-tiny);
+  margin: 0;
+}
+
+.il-end-footer {
+  align-items: center;
+  border-top: var(--il-rule) solid var(--il-rule-color);
+  display: flex;
+  flex: none;
+  gap: 32px;
+  justify-content: space-between;
+  min-height: 36px;
+  padding-top: 18px;
+}
+
+.il-end-sponsors {
+  align-items: center;
+  display: flex;
+  gap: 20px;
+  margin-left: auto;
+}
+
+.il-end-sponsors-label {
+  color: var(--il-muted);
+  font-family: var(--il-font-display);
+  font-size: var(--il-size-tiny);
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.il-end-sponsors .il-logo-row {
+  margin-left: 0;
+}
+
+.il-sponsor {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.il-sponsor-note {
+  color: var(--il-muted);
+  font-size: var(--il-size-tiny);
+}
+
+/* ---------- user logos ---------- */
+
+.il-brand {
+  align-items: center;
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.il-brand img {
+  display: block;
+  height: 30px;
+  max-width: 220px;
+  object-fit: contain;
+  width: auto;
+}
+
+.il-brand-plate {
+  background: #fff;
+  border-radius: min(var(--il-radius), 4px);
+  padding: 5px 9px;
+}
+
+.il-brand-text {
+  color: var(--il-heading);
+  font-family: var(--il-font-display);
+  font-size: var(--il-size-small);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+/* ---------- chrome (footer + per-slide references) ---------- */
+
+.il-chrome {
+  bottom: 0;
+  color: var(--il-muted);
+  font-family: var(--il-font-body);
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  z-index: 10;
+}
+
+.il-chrome a {
+  color: inherit;
+  pointer-events: auto;
+  text-decoration: underline;
+  text-decoration-color: var(--il-rule-color);
+  text-underline-offset: 0.15em;
+}
+
+.il-footer {
+  align-items: center;
+  bottom: 14px;
+  display: flex;
+  font-size: var(--il-size-tiny);
+  gap: 1em;
+  justify-content: space-between;
+  left: var(--il-chrome-left, var(--il-pad-x));
+  line-height: 1;
+  position: absolute;
+  right: var(--il-chrome-right, var(--il-pad-x));
+}
+
+.il-footer-start {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.il-footer .il-footer-logo {
+  display: block;
+  flex: none;
+  height: 15px;
+  width: auto;
+}
+
+.il-footer-end {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: 16px;
+}
+
+.il-footer-sponsors {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.il-footer-sponsors .il-brand img {
+  height: 16px;
+}
+
+.il-footer-sponsors .il-brand-plate {
+  padding: 2px 5px;
+}
+
+.il-footer-sponsors .il-brand-text {
+  font-family: var(--il-font-body);
+  font-size: var(--il-size-tiny);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Long footer text wraps (upwards) instead of being cut off in narrow footers */
+.il-footer-text {
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.il-footer-page {
+  font-family: var(--il-font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.il-slide-refs {
+  border-top: var(--il-rule) solid var(--il-rule-color);
+  bottom: 34px;
+  font-size: var(--il-size-tiny);
+  left: var(--il-chrome-left, var(--il-pad-x));
+  line-height: 1.35;
+  padding-top: 7px;
+  position: absolute;
+  right: var(--il-chrome-right, var(--il-pad-x));
+}
+
+.il-slide-refs ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.il-slide-refs li {
+  display: flex;
+  gap: 0.5em;
+  margin: 0 0 2px;
+}
+
+.il-slide-refs-number {
+  color: var(--il-accent-text);
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 2em;
+}
+
+/* ---------- mirrored layouts (`cover-right`, `section-right`, ...) ---------- */
+
+.il-mirrored.il-cover.il-cover-has-image {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+
+.il-mirrored.il-cover .il-cover-media {
+  order: -1;
+}
+
+.il-mirrored .il-end-main {
+  flex-direction: row-reverse;
+}
+
+/* Left-aligned text layouts become right-aligned */
+.il-mirrored.il-appendix,
+.il-mirrored.il-section {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.il-mirrored.il-fact,
+.il-mirrored.il-quote,
+.il-mirrored.il-statement,
+.il-mirrored .il-quote-attribution {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.il-mirrored .il-fact-body {
+  justify-content: flex-end;
+}

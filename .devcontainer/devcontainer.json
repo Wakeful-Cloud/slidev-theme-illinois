@@ -1,0 +1,21 @@
+{
+  "build": {
+    "context": ".",
+    "dockerfile": "Dockerfile"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "EditorConfig.EditorConfig",
+        "Vue.volar",
+        "YoavBls.pretty-ts-errors",
+        "antfu.slidev",
+        "bierner.github-markdown-preview",
+        "eamodio.gitlens",
+        "oxc.oxc-vscode",
+        "streetsidesoftware.code-spell-checker"
+      ]
+    }
+  },
+  "name": "Slidev Theme Illinois"
+}

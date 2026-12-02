@@ -1,0 +1,324 @@
+/*
+ * Design tokens
+ *
+ * Brand colors follow brand.illinois.edu; neutrals are blue-tinted so they sit comfortably next to
+ * Illini Blue. Every accent has six shades: graphic shades (rules, markers, large text) and
+ * small-text shades for light, tint and dark backgrounds, chosen to meet WCAG AA (3:1 for graphics
+ * and large text, 4.5:1 for small text).
+ */
+
+:root {
+  /* Brand */
+  --il-altgeld: #c84113;
+  --il-blue: #13294b;
+  --il-blue-deep: #0b1a31;
+  --il-orange: #ff5f05;
+
+  /* Supporting (accents, callouts) */
+  --il-harvest: #fcb316;
+  --il-industrial: #1d58a7;
+
+  /* Code backgrounds of the `auto` surface (also used for Monaco editors, see below) */
+  --il-code-bg-dark: #12233f;
+  --il-code-bg-light: #f4f6f9;
+
+  /*
+   * Status colors, resolved against the surface's color scheme where they are used (both meet
+   * 4.5:1 on light and dark surfaces; the orange surface overrides them)
+   */
+  --il-error: light-dark(#b3261e, #ff7b7b);
+  --il-warning: light-dark(#8a5a00, var(--il-harvest));
+
+  /* Typography */
+  --il-font-body: "Source Sans 3 Variable", "Source Sans 3", "Source Sans Pro", Arial, sans-serif;
+  --il-font-display: "Montserrat Variable", "Montserrat", "Arial Black", sans-serif;
+  --il-font-mono: "Source Code Pro Variable", "Source Code Pro", ui-monospace, monospace;
+
+  /* Shape */
+  --il-frame-radius: 2.75rem;
+  --il-radius: 6px;
+  --il-rule: 1px;
+
+  /* Slidev integration */
+  --slidev-code-font-family: var(--il-font-mono);
+  --slidev-code-radius: var(--il-radius);
+  --slidev-slide-container-background: var(--il-bg);
+  --slidev-theme-primary: var(--il-orange);
+}
+
+/*
+ * Accents (`accent` option): graphic and text shades for light and dark backgrounds
+ */
+
+:root,
+.il-accent-orange {
+  --il-accent-dark: var(--il-orange);
+  --il-accent-light: var(--il-orange);
+  --il-accent-text-dark: #ff8a4c;
+  --il-accent-text-light: var(--il-altgeld);
+  --il-accent-text-tint: #b5390d;
+
+  /* Illini Orange is 2.7:1 on the light tint; a slightly deeper orange reaches 3.4:1 */
+  --il-accent-tint: #e05200;
+}
+
+/* Monochrome: Illini Blue on light backgrounds, white on dark ones */
+.il-accent-blue {
+  --il-accent-dark: #ffffff;
+  --il-accent-light: var(--il-blue);
+  --il-accent-text-dark: #ffffff;
+  --il-accent-text-light: var(--il-blue);
+  --il-accent-text-tint: var(--il-blue);
+  --il-accent-tint: var(--il-blue);
+}
+
+.il-accent-industrial {
+  --il-accent-dark: #7fa6e0;
+  --il-accent-light: var(--il-industrial);
+  --il-accent-text-dark: #7fa6e0;
+  --il-accent-text-light: var(--il-industrial);
+  --il-accent-text-tint: var(--il-industrial);
+  --il-accent-tint: var(--il-industrial);
+}
+
+/*
+ * Typography and shape options (`font`, `headingFont`, `corners`)
+ */
+
+/* Atkinson Hyperlegible Next everywhere */
+.il-font-hyperlegible {
+  --il-font-body: "Atkinson Hyperlegible Next Variable", Arial, sans-serif;
+  --il-font-display: "Atkinson Hyperlegible Next Variable", Arial, sans-serif;
+}
+
+/* Quieter headings in the body font */
+.il-heading-source-sans {
+  --il-font-display: var(--il-font-body);
+}
+
+.il-corners-square {
+  --il-frame-radius: 0px;
+  --il-radius: 0px;
+}
+
+/*
+ * Per-slide `colorSchema` (`il-schema-dark` / `il-schema-light`) forces the dark or light variant of
+ * the `auto` and `tint` surfaces below, and switches code highlighting to match.
+ */
+
+.il-schema-dark .shiki,
+.il-schema-dark .shiki span {
+  color: var(--shiki-dark) !important;
+}
+
+.il-schema-light .shiki,
+.il-schema-light .shiki span {
+  color: var(--shiki-light) !important;
+}
+
+/* Surfaces that are always dark use the dark highlighting colors, even in light mode */
+:is(.il-surface-blue, .il-surface-image, .il-surface-orange) :is(.shiki, .shiki span) {
+  color: var(--shiki-dark) !important;
+}
+
+/*
+ * Monaco editors use one highlighting theme per page, chosen by Slidev's dark-mode toggle. On a
+ * slide whose scheme differs from the deck's, give them the code background of that theme.
+ */
+html:not(.dark)
+  :is(.il-surface-blue, .il-surface-image, .il-surface-orange, .il-schema-dark)
+  .slidev-monaco-container {
+  --slidev-code-background: var(--il-code-bg-light);
+}
+
+html.dark .il-schema-light:is(.il-surface-auto, .il-surface-tint) .slidev-monaco-container {
+  --slidev-code-background: var(--il-code-bg-dark);
+}
+
+/*
+ * Surfaces: every layout root gets exactly one `il-surface-*` class that defines its palette.
+ *
+ *   --il-accent            graphic accent (rules, markers, large numbers)
+ *   --il-accent-text       accent for small text (meets WCAG AA on --il-bg)
+ *   --il-bg / --il-fg      background and body text
+ *   --il-code-bg           code block fill
+ *   --il-error / -warning  status colors (defined once on :root, white on orange)
+ *   --il-heading           heading color
+ *   --il-muted             secondary text (captions, labels)
+ *   --il-panel / -strong   card fills
+ *   --il-rule-color        hairlines
+ */
+
+:root,
+.il-surface-auto,
+html.dark .il-schema-light.il-surface-auto {
+  --il-accent: var(--il-accent-light);
+  --il-accent-text: var(--il-accent-text-light);
+  --il-bg: #ffffff;
+  --il-code-bg: var(--il-code-bg-light);
+  --il-fg: #1c2a3f;
+  --il-heading: var(--il-blue);
+  --il-muted: #5a6577;
+  --il-panel: #f2f4f8;
+  --il-panel-strong: #e6eaf1;
+  --il-rule-color: #d5dbe4;
+  color-scheme: light;
+}
+
+html.dark,
+html.dark .il-surface-auto,
+.il-schema-dark.il-surface-auto {
+  --il-accent: var(--il-accent-dark);
+  --il-accent-text: var(--il-accent-text-dark);
+  --il-bg: var(--il-blue-deep);
+  --il-code-bg: var(--il-code-bg-dark);
+  --il-fg: #e3e8ef;
+  --il-heading: #ffffff;
+  --il-muted: #9eabbf;
+  --il-panel: #13243f;
+  --il-panel-strong: #1b3052;
+  --il-rule-color: #2a3d5c;
+  color-scheme: dark;
+}
+
+.il-surface-tint,
+html.dark .il-schema-light.il-surface-tint {
+  --il-accent: var(--il-accent-tint);
+  --il-accent-text: var(--il-accent-text-tint);
+  --il-bg: #eef1f6;
+  --il-code-bg: #ffffff;
+  --il-fg: #1c2a3f;
+  --il-heading: var(--il-blue);
+  --il-muted: #556074;
+  --il-panel: #ffffff;
+  --il-panel-strong: #e2e7ef;
+  --il-rule-color: #cdd4df;
+  color-scheme: light;
+}
+
+/*
+ * Dark tint is Illini Blue, so title and section slides carry the brand color in dark mode and
+ * stand out from the deeper navy of `auto`
+ */
+html.dark .il-surface-tint,
+.il-schema-dark.il-surface-tint {
+  --il-accent: var(--il-accent-dark);
+  --il-accent-text: var(--il-accent-text-dark);
+  --il-bg: var(--il-blue);
+  --il-code-bg: var(--il-blue-deep);
+  --il-fg: #e6ebf2;
+  --il-heading: #ffffff;
+  --il-muted: #aab6c8;
+  --il-panel: rgb(255 255 255 / 7%);
+  --il-panel-strong: rgb(255 255 255 / 12%);
+  --il-rule-color: rgb(255 255 255 / 18%);
+  color-scheme: dark;
+}
+
+.il-surface-blue,
+html.dark .il-surface-blue {
+  --il-accent: var(--il-accent-dark);
+  --il-accent-text: var(--il-accent-text-dark);
+  --il-bg: var(--il-blue);
+  --il-code-bg: var(--il-blue-deep);
+  --il-fg: #e6ebf2;
+  --il-heading: #ffffff;
+  --il-muted: #aab6c8;
+  --il-panel: rgb(255 255 255 / 7%);
+  --il-panel-strong: rgb(255 255 255 / 12%);
+  --il-rule-color: rgb(255 255 255 / 18%);
+  color-scheme: dark;
+}
+
+/* Altgeld rather than Illini Orange: large floods of #FF5F05 are glaring on a projector */
+.il-surface-orange,
+html.dark .il-surface-orange {
+  --il-accent: #ffffff;
+  --il-accent-text: #ffffff;
+  --il-bg: var(--il-altgeld);
+  --il-code-bg: rgb(11 26 49 / 55%);
+  --il-error: #ffffff;
+  --il-fg: #ffffff;
+  --il-heading: #ffffff;
+  --il-muted: rgb(255 255 255 / 95%);
+  --il-panel: rgb(11 26 49 / 12%);
+  --il-panel-strong: rgb(11 26 49 / 20%);
+  --il-rule-color: rgb(255 255 255 / 35%);
+  --il-warning: #ffffff;
+  color-scheme: dark;
+}
+
+.il-surface-image,
+html.dark .il-surface-image {
+  --il-accent: var(--il-accent-dark);
+  --il-accent-text: var(--il-accent-text-dark);
+  --il-bg: var(--il-blue-deep);
+  --il-code-bg: rgb(11 26 49 / 85%);
+  --il-fg: #ffffff;
+  --il-heading: #ffffff;
+  --il-muted: rgb(255 255 255 / 80%);
+  --il-panel: rgb(11 26 49 / 55%);
+  --il-panel-strong: rgb(11 26 49 / 72%);
+  --il-rule-color: rgb(255 255 255 / 30%);
+  color-scheme: dark;
+}
+
+/*
+ * Density: type scale and spacing. `regular` is the default; `compact` tones everything down for
+ * dense lecture slides, `relaxed` is for keynote-style talks.
+ */
+
+:root,
+.il-density-regular {
+  --il-gap: 36px;
+  --il-leading: 1.45;
+  --il-pad-x: 64px;
+  --il-pad-y: 46px;
+  --il-size-body: 20px;
+  --il-size-display: 54px;
+  --il-size-h1: 34px;
+  --il-size-h2: 25px;
+  --il-size-h3: 21px;
+  --il-size-huge: 104px;
+  --il-size-small: 15px;
+  --il-size-tiny: 11.5px;
+}
+
+.il-density-compact {
+  --il-gap: 28px;
+  --il-leading: 1.4;
+  --il-pad-x: 52px;
+  --il-pad-y: 38px;
+  --il-size-body: 17px;
+  --il-size-display: 42px;
+  --il-size-h1: 28px;
+  --il-size-h2: 21px;
+  --il-size-h3: 18px;
+  --il-size-huge: 80px;
+  --il-size-small: 13.5px;
+  --il-size-tiny: 10.5px;
+}
+
+.il-density-relaxed {
+  --il-gap: 44px;
+  --il-leading: 1.4;
+  --il-pad-x: 72px;
+  --il-pad-y: 52px;
+  --il-size-body: 24px;
+  --il-size-display: 68px;
+  --il-size-h1: 42px;
+  --il-size-h2: 30px;
+  --il-size-h3: 25px;
+  --il-size-huge: 128px;
+  --il-size-small: 17px;
+  --il-size-tiny: 12.5px;
+}
+
+/* Code blocks follow the surface */
+.slidev-layout {
+  --slidev-code-background: var(--il-code-bg);
+  --slidev-code-font-size: calc(var(--il-size-small) - 1px);
+  --slidev-code-foreground: var(--il-fg);
+  --slidev-code-line-height: 1.55;
+  --slidev-code-padding: 12px 16px;
+}

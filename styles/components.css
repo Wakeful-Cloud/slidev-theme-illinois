@@ -1,0 +1,336 @@
+/* Component styles */
+
+/* ---------- Cite ---------- */
+
+.il-cite {
+  color: var(--il-muted);
+  cursor: help;
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.il-cite-missing,
+.il-bibliography-error {
+  color: var(--il-error);
+}
+
+.il-cite-missing {
+  text-decoration: underline wavy;
+}
+
+/* ---------- Bibliography ---------- */
+
+.il-bibliography {
+  font-size: calc(var(--il-size-small) * var(--il-bib-scale, 1));
+  line-height: 1.4;
+}
+
+.il-bibliography ol {
+  column-gap: var(--il-gap);
+  columns: var(--il-bib-columns, 1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.slidev-layout .il-bibliography li {
+  break-inside: avoid;
+  margin: 0 0 0.75em;
+  padding: 0 0 0 1.6em;
+  text-indent: -1.6em;
+}
+
+.slidev-layout .il-bibliography li::before {
+  display: none;
+}
+
+.slidev-layout .il-bibliography-numeric li {
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  padding: 0;
+  text-indent: 0;
+}
+
+.il-bibliography-number {
+  color: var(--il-accent-text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.il-bibliography a {
+  text-decoration-color: var(--il-rule-color);
+  word-break: break-all;
+}
+
+.il-bibliography-empty {
+  color: var(--il-muted);
+}
+
+/* ---------- Card ---------- */
+
+.il-card {
+  border-radius: var(--il-radius);
+  font-size: 0.92em;
+  min-width: 0;
+  padding: 18px 22px;
+}
+
+.il-card-panel {
+  background: var(--il-panel);
+}
+
+.il-card-outline {
+  border: var(--il-rule) solid var(--il-rule-color);
+}
+
+.il-card-accent {
+  background: var(--il-panel);
+  border-radius: 0 0 var(--il-radius) var(--il-radius);
+  border-top: 3px solid var(--il-accent);
+}
+
+.il-card-plain {
+  padding: 0;
+}
+
+.slidev-layout .il-card-label {
+  color: var(--il-accent-text);
+  font-family: var(--il-font-display);
+  font-size: var(--il-size-tiny);
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  margin: 0 0 0.5em;
+  text-transform: uppercase;
+}
+
+.slidev-layout .il-card-title {
+  font-size: var(--il-size-h3);
+  margin: 0 0 0.35em;
+}
+
+.il-card-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Callout ---------- */
+
+/*
+ * A rule and label above the text (no fill). Notes, tips and questions use the heading color,
+ * important callouts the accent and warnings gold (`light-dark()` picks the shade for the surface).
+ */
+.il-callout {
+  --il-callout: var(--il-heading);
+  border-top: 2px solid var(--il-callout);
+  font-size: 0.92em;
+  margin: 0.6em 0 1em;
+  padding-top: 10px;
+}
+
+.il-callout-important {
+  --il-callout: var(--il-accent-text);
+}
+
+.il-callout-warning {
+  --il-callout: var(--il-warning);
+}
+
+.slidev-layout .il-callout-label {
+  color: var(--il-callout);
+  font-family: var(--il-font-display);
+  font-size: var(--il-size-tiny);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin: 0 0 0.3em;
+  text-transform: uppercase;
+}
+
+.il-callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Stat ---------- */
+
+.il-stat {
+  border-top: 1.5px solid var(--il-heading);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 12px;
+}
+
+.il-stat-value {
+  color: var(--il-heading);
+  font-family: var(--il-font-display);
+  font-size: calc(var(--il-size-display) * 0.95);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.il-stat-accent .il-stat-value {
+  color: var(--il-accent);
+}
+
+.il-stat-label {
+  color: var(--il-fg);
+  line-height: 1.3;
+}
+
+.il-stat-note {
+  color: var(--il-muted);
+  font-size: var(--il-size-tiny);
+}
+
+/* ---------- Steps ---------- */
+
+.slidev-layout ol.il-steps {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(var(--il-steps, 3), minmax(0, 1fr));
+  list-style: none;
+  margin: 0.5em 0 1em;
+  padding: 0;
+}
+
+.slidev-layout .il-step {
+  border-top: 2px solid var(--il-rule-color);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 12px 0 0;
+  transition: opacity 0.2s;
+}
+
+.il-step-number {
+  color: var(--il-accent-text);
+  font-family: var(--il-font-display);
+  font-size: var(--il-size-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.il-step-title {
+  color: var(--il-heading);
+  font-family: var(--il-font-display);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.il-step-text {
+  color: var(--il-muted);
+  font-size: var(--il-size-small);
+  line-height: 1.35;
+}
+
+.slidev-layout .il-step.il-current {
+  border-top-color: var(--il-accent);
+}
+
+.slidev-layout .il-step.il-done {
+  border-top-color: var(--il-heading);
+}
+
+.il-step.il-todo {
+  opacity: 0.45;
+}
+
+.slidev-layout ol.il-steps-vertical {
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.slidev-layout .il-steps-vertical .il-step {
+  border-bottom: var(--il-rule) solid var(--il-rule-color);
+  border-top: 0;
+  column-gap: 0.6em;
+  display: grid;
+  grid-template-columns: 2.4em minmax(0, 1fr);
+  padding: 0.5em 0;
+}
+
+.slidev-layout .il-steps-vertical .il-step.il-current {
+  border-bottom-color: var(--il-accent);
+}
+
+.il-steps-vertical .il-step-number {
+  grid-row: span 2;
+}
+
+/* ---------- Frame ---------- */
+
+.il-frame-figure {
+  margin: 0;
+}
+
+/* `corner: all` (default) rounds every corner; the others round one corner, like the Block I */
+.il-frame {
+  border-radius: var(--il-radius);
+  overflow: hidden;
+}
+
+.il-frame-tr {
+  border-radius: 0 var(--il-frame-radius) 0 0;
+}
+
+.il-frame-tl {
+  border-radius: var(--il-frame-radius) 0 0 0;
+}
+
+.il-frame-bl {
+  border-radius: 0 0 0 var(--il-frame-radius);
+}
+
+.il-frame-br {
+  border-radius: 0 0 var(--il-frame-radius) 0;
+}
+
+.il-frame-none {
+  border-radius: 0;
+}
+
+.il-frame > img {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+/* ---------- IllinoisLogo / QrCode ---------- */
+
+.il-logo {
+  display: inline-block;
+  height: 2em;
+  vertical-align: middle;
+  width: auto;
+}
+
+.il-qr {
+  display: block;
+}
+
+/* ---------- MathMorph ---------- */
+
+.il-math-morph {
+  position: relative;
+}
+
+.il-math-morph-display {
+  margin: 0.6em 0 1em;
+  text-align: center;
+}
+
+/* Text symbols become inline blocks so they can be transformed */
+.il-math-morph
+  .katex-html
+  :is(.mbin, .mclose, .minner, .mop, .mopen, .mord, .mpunct, .mrel):not(:has(*)) {
+  display: inline-block;
+}
+
+.il-math-morph-ghosts {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}

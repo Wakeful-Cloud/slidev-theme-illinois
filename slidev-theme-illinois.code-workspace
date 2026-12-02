@@ -1,0 +1,44 @@
+{
+  "extensions": {
+    "recommendations": [
+      "EditorConfig.EditorConfig",
+      "Vue.volar",
+      "YoavBls.pretty-ts-errors",
+      "antfu.slidev",
+      "bierner.github-markdown-preview",
+      "eamodio.gitlens",
+      "oxc.oxc-vscode",
+      "streetsidesoftware.code-spell-checker",
+    ],
+  },
+  "folders": [
+    {
+      "name": "root",
+      "path": ".",
+    },
+  ],
+  "settings": {
+    "css.lint.unknownAtRules": "ignore",
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.rulers": [100],
+    "[css]": {
+      "editor.defaultFormatter": "oxc.oxc-vscode",
+    },
+    "[html]": {
+      "editor.defaultFormatter": "oxc.oxc-vscode",
+    },
+    "[javascript]": {
+      "editor.defaultFormatter": "oxc.oxc-vscode",
+    },
+    "[markdown]": {
+      "editor.formatOnSave": false,
+    },
+    "[typescript]": {
+      "editor.defaultFormatter": "oxc.oxc-vscode",
+    },
+    "[vue]": {
+      "editor.defaultFormatter": "oxc.oxc-vscode",
+    },
+  },
+}
