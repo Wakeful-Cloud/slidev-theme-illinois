@@ -61,10 +61,12 @@ jobs:
       contents: read
     uses: ./.github/workflows/check.yml
 
-  # Publishes the packed tarball, after checking that it is the one the pack job built; runs no
-  # repository or dependency code. The `npm` environment gates
-  # the publish: set its required reviewers and allowed tags in the repository settings, and name
-  # it in the package's trusted publisher on npmjs.com
+  # Stages the packed tarball on npm, after checking that it is the one the pack job built; runs no
+  # repository or dependency code. A staged version stays private until a maintainer approves it
+  # with 2FA (`npm stage approve <stage-id>`, or the package's "Staged Packages" tab on npmjs.com),
+  # so the workflow cannot release on its own. The `npm` environment also gates this job: set its
+  # required reviewers and allowed tags in the repository settings, and name it in the package's
+  # trusted publisher on npmjs.com, allowing only `npm stage publish` there
   publish:
     needs:
       - check
@@ -99,7 +101,8 @@ jobs:
           fi
           echo "${SHA256}  $1" | sha256sum --check --strict
 
-      - name: Publish to NPM
+      # The dist-tag is fixed once staged: to change it, reject the staged version and re-run
+      - name: Stage on NPM
         env:
           TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
-        run: npm publish ./*.tgz --provenance --tag "$TAG"
+        run: npm stage publish ./*.tgz --provenance --tag "$TAG"
