@@ -85,7 +85,7 @@ export interface CitationData {
 /**
  * A slide of the deck
  */
-export interface SlideSource {
+interface SlideSource {
   /**
    * Slide markdown
    */

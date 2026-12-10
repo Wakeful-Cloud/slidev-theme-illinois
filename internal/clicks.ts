@@ -230,8 +230,11 @@ const ordered =
   ): MountedHook =>
   (el, binding, vnode, prevVNode) => {
     // Vue mounts children before their parents, so Slidev would number a click nested in a
-    // `<v-clicks>` item (or any `v-click` element) before the item itself
-    const ancestor = clickAncestor(el, binding, clicks);
+    // `<v-clicks>` item (or any `v-click` element) before the item itself. Directives applied by
+    // `<v-clicks>` (and `<v-click>`) keep that order: their relative steps are computed for it
+    // (e.g. negative steps back to a parent item with `depth`). They are the ones with an empty
+    // argument; a directive written in a slide has none.
+    const ancestor = binding.arg === "" ? undefined : clickAncestor(el, binding, clicks);
 
     const run = () => {
       hook(el, transform(binding), vnode, prevVNode);

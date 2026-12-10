@@ -100,8 +100,9 @@ export const createCitationsPlugin = (options: ResolvedSlidevOptions): Plugin =>
     return style?.endsWith(".csl") ? [...files, path.resolve(root, style)] : files;
   };
 
-  // Last served JSON (used to skip no-op updates)
-  let last = "";
+  // Last served JSON per Vite environment (used to skip no-op updates). `hotUpdate` runs once per
+  // environment, so a single value would let the first one hide a change from the others
+  const last = new Map<string, string>();
 
   return {
     // Run after Slidev's own hot-update handler so `options.data` already holds the new slides
@@ -116,15 +117,15 @@ export const createCitationsPlugin = (options: ResolvedSlidevOptions): Plugin =>
       }
 
       const next = await compute();
-      if (next === last) {
+      if (next === last.get(this.environment.name)) {
         return undefined;
       }
-      last = next;
 
       const mod = this.environment.moduleGraph.getModuleById(RESOLVED_ID);
       if (mod === undefined) {
         return undefined;
       }
+      last.set(this.environment.name, next);
       this.environment.moduleGraph.invalidateModule(mod);
       return [...update.modules, mod];
     },
@@ -145,11 +146,12 @@ export const createCitationsPlugin = (options: ResolvedSlidevOptions): Plugin =>
         }
       }
 
-      last = await compute();
+      const json = await compute();
+      last.set(this.environment.name, json);
 
       // Not as an object literal: there, a `__proto__` key would set the object's prototype
       // instead of adding an entry
-      return `export default JSON.parse(${JSON.stringify(last)})`;
+      return `export default JSON.parse(${JSON.stringify(json)})`;
     },
 
     name: "slidev-theme-illinois:citations",

@@ -460,12 +460,13 @@ screenshot: features/clicks
 
 # Reveal things one click at a time
 
-<v-clicks>
+<v-clicks depth="2">
 
 - `<v-clicks>` reveals list items one by one
+  - and, with `depth="2"`, nested items in order
 - `v-click` reveals any element, `v-after` shows it together with the previous one
 - `v-mark` draws <span v-mark.circle>circles</span>, <span v-mark.underline>underlines</span> and <span v-mark.highlight>highlights</span>, one click after the item that contains them
-- Numbered clicks hold their place: <span v-mark.box="8">this box</span> is drawn on click 8, so the tip below waits for click 9
+- Numbered clicks hold their place: <span v-mark.box="9">this box</span> is drawn on click 9, so the tip below waits for click 10
 
 </v-clicks>
 

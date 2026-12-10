@@ -120,11 +120,13 @@ npm run build       # builds example.md
 - Import from `@slidev/client`, not its subpaths (Slidev aliases the package; subpath imports break
   the build).
 - `setup/*.ts` and `citations/*.ts` run in Node (loaded by Slidev with jiti), except
-  `setup/main.ts` and `setup/mermaid.ts`; everything else runs in the browser.
+  `setup/main.ts` and `setup/mermaid.ts`; everything else runs in the browser. Code highlighting
+  colors (also used by Monaco editors) live in `setup/shiki.ts`; keep them within AA contrast on
+  every `--il-code-bg`.
 - `internal/clicks.ts` wraps the `mounted` hooks of Slidev's `click`, `after`, `click-hide` and
   `mark` directives and reads Vue's vnode tree (`subTree`, `dirs`); check it when upgrading Slidev
-  or Vue. Code highlighting colors (also used by
-  Monaco editors) live in `setup/shiki.ts`; keep them within AA contrast on every `--il-code-bg`.
+  or Vue. It must leave the directives `<v-clicks>` applies (empty `arg`) in Slidev's order, since
+  their relative steps assume it; test nested lists (`depth`) after changing it.
 - The example deck uses a remote image, and citation styles and locales are downloaded (from the
   commits pinned in `citations/styles.ts`) on first use; builds and exports need network access.
 - Everything a deck is built from (slides, option values, bibliography files, citation styles,

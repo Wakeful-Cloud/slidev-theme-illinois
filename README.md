@@ -693,7 +693,8 @@ The theme adjusts two details:
 
   An absolute click there (`v-mark.underline="3"`) also counts: the items after it follow it, here
   on the fourth click. Outside such elements, absolute clicks keep Slidev's behavior and do not
-  move the relative ones.
+  move the relative ones. Components that count clicks themselves (`<MathMorph>`,
+  `<v-click-gap>`, `<v-switch>`) keep Slidev's order.
 
 - **Mark colors:** `v-mark` annotations use the accent color (highlights a translucent one) unless
   they set their own color (`v-mark.red`, or a `color` or `class` option).
@@ -733,6 +734,10 @@ Dependency install scripts are disabled and new releases are held back for 7 day
 Outside the dev container, install the browser used by `export` and `screenshot` yourself with
 `npx playwright install chromium`. Pull requests are linted, type-checked and built by
 `.github/workflows/check.yml`.
+
+A slide of `example.md` becomes a screenshot with `screenshot: <path>` in its frontmatter (saved as
+`docs/screenshots/<path>.png` and `<path>-dark.png`); `screenshotMode: light` or `dark` exports only
+one of them.
 
 Project structure (cross-directory imports use the `#assets/`, `#citations/`, `#components/` and
 `#internal/` aliases declared in `package.json`):
