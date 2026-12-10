@@ -202,6 +202,25 @@
   grid-row: 2;
 }
 
+/*
+ * With an image or video to fit (see layouts.css), the grid becomes a column and the body is
+ * indented to where the grid's second column starts
+ */
+.il-look-swiss.il-layout.il-default:has(> :is(img, video)) {
+  --il-swiss-indent: calc((100% - var(--il-gap)) / 3.4 + var(--il-gap));
+
+  display: flex;
+}
+
+.il-look-swiss.il-layout.il-default:has(> :is(img, video)) > h1 {
+  order: -1;
+}
+
+.il-look-swiss.il-layout.il-default:has(> :is(img, video)) > :not(h1, h5, h6, .il-kicker) {
+  margin-left: var(--il-swiss-indent);
+  max-width: calc(100% - var(--il-swiss-indent));
+}
+
 /* Labels: small bold sentence case instead of tracked capitals */
 .il-look-swiss.slidev-layout :is(.il-kicker, h5, h6) {
   color: var(--il-heading);

@@ -464,11 +464,12 @@ screenshot: features/clicks
 
 - `<v-clicks>` reveals list items one by one
 - `v-click` reveals any element, `v-after` shows it together with the previous one
-- `v-mark` draws <span v-mark="{at: 4, color: 'var(--il-accent)', type: 'circle'}">circles</span>, <span v-mark="{at: 5, color: 'var(--il-accent)', type: 'underline'}">underlines</span> and <span v-mark="{at: 6, color: 'color-mix(in srgb, var(--il-accent) 35%, transparent)', type: 'highlight'}">highlights</span>
+- `v-mark` draws <span v-mark.circle>circles</span>, <span v-mark.underline>underlines</span> and <span v-mark.highlight>highlights</span>, one click after the item that contains them
+- Numbered clicks hold their place: <span v-mark.box="8">this box</span> is drawn on click 8, so the tip below waits for click 9
 
 </v-clicks>
 
-<div v-click="7" class="mt-6">
+<div v-click class="mt-6">
 <Callout type="tip">Press <kbd>space</kbd> or <kbd>right</kbd> to step through clicks, <kbd>down</kbd> to skip to the next slide.</Callout>
 </div>
 

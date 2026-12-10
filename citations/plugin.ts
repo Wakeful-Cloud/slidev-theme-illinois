@@ -4,6 +4,7 @@
  * correct across the whole deck during development.
  */
 
+import {stat} from "node:fs/promises";
 import path from "node:path";
 import type {ResolvedSlidevOptions} from "@slidev/types";
 import type {Plugin} from "vite";
@@ -38,6 +39,20 @@ const RESOLVED_ID = "\0virtual:illinois-citations";
  * Public ID of the virtual module
  */
 const VIRTUAL_ID = "virtual:illinois-citations";
+
+/**
+ * Check whether a path is an existing file
+ * @param file Absolute path
+ * @returns Whether the file exists
+ */
+const isFile = async (file: string) => {
+  try {
+    const stats = await stat(file);
+    return stats.isFile();
+  } catch {
+    return false;
+  }
+};
 
 /**
  * Create the citations plugin
@@ -92,9 +107,11 @@ export const createCitationsPlugin = (options: ResolvedSlidevOptions): Plugin =>
     // Run after Slidev's own hot-update handler so `options.data` already holds the new slides
     enforce: "post",
 
-    async handleHotUpdate(ctx) {
+    // `hotUpdate` rather than `handleHotUpdate`: only the former also runs when a file is created
+    // or deleted (e.g. a bibliography added after the server started)
+    async hotUpdate(update) {
       // Vite reports paths with forward slashes; resolve them like the watched paths (Windows)
-      if (!watchedFiles().includes(path.resolve(ctx.file)) && !ctx.file.endsWith(".md")) {
+      if (!watchedFiles().includes(path.resolve(update.file)) && !update.file.endsWith(".md")) {
         return undefined;
       }
 
@@ -104,12 +121,12 @@ export const createCitationsPlugin = (options: ResolvedSlidevOptions): Plugin =>
       }
       last = next;
 
-      const mod = ctx.server.moduleGraph.getModuleById(RESOLVED_ID);
+      const mod = this.environment.moduleGraph.getModuleById(RESOLVED_ID);
       if (mod === undefined) {
         return undefined;
       }
-      ctx.server.moduleGraph.invalidateModule(mod);
-      return [...ctx.modules, mod];
+      this.environment.moduleGraph.invalidateModule(mod);
+      return [...update.modules, mod];
     },
 
     async load(id) {
@@ -117,8 +134,15 @@ export const createCitationsPlugin = (options: ResolvedSlidevOptions): Plugin =>
         return undefined;
       }
 
-      for (const file of watchedFiles()) {
-        this.addWatchFile(file);
+      // Vite treats watched files as imports of this module and fails to load it if one is
+      // missing, so only existing files are registered (`hotUpdate` still sees a missing
+      // file once it is created; until then, the slides show the "not found" error)
+      const files = watchedFiles();
+      const exists = await Promise.all(files.map(file => isFile(file)));
+      for (const [index, file] of files.entries()) {
+        if (exists[index] === true) {
+          this.addWatchFile(file);
+        }
       }
 
       last = await compute();

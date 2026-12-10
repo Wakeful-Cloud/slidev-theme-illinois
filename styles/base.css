@@ -138,6 +138,15 @@
     padding: 0 0.15em;
   }
 
+  /* `v-mark` annotations without a color of their own (classes added in internal/clicks.ts) */
+  .rough-annotation.il-mark {
+    color: var(--il-accent);
+  }
+
+  .rough-annotation.il-mark-highlight {
+    color: color-mix(in srgb, var(--il-accent) 35%, transparent);
+  }
+
   a {
     color: inherit;
     text-decoration: underline;
@@ -202,6 +211,19 @@
   li {
     margin: 0 0 0.35em;
     padding-left: 0.15em;
+  }
+
+  /* Task lists: the checkbox takes the place of the bullet */
+  li.task-list-item::before {
+    display: none;
+  }
+
+  .task-list-item-checkbox {
+    accent-color: var(--il-accent);
+    height: 0.75em;
+    margin: 0 0.45em 0 -1.2em;
+    vertical-align: -0.05em;
+    width: 0.75em;
   }
 
   li > ul,

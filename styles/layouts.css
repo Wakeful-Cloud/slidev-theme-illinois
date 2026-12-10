@@ -83,6 +83,32 @@
   margin-top: 0;
 }
 
+/*
+ * Images and videos placed directly in a `default` slide or a column shrink to the height left by
+ * the content above them instead of overflowing the slide
+ */
+:is(.il-layout.il-default, .il-col):has(> :is(img, video)) {
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.il-layout.il-default, .il-col) > :is(img, video) {
+  align-self: flex-start;
+  flex: 0 1 auto;
+  min-height: 0;
+  object-fit: contain;
+  object-position: left;
+}
+
+/* A column's media can only shrink when the column cannot grow past the slide */
+.il-cols:has(> .il-col > :is(img, video)) {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.il-col:has(> :is(img, video)) {
+  max-height: 100%;
+}
+
 /* ---------- center ---------- */
 
 .il-center {

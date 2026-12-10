@@ -196,15 +196,35 @@ dark mode.
 ## Layouts
 
 Asymmetric layouts come in mirrored pairs: `cover` puts the text on the left, `cover-right` on the
-right (likewise `appendix`, `end`, `fact`, `quote`, `section`, `statement`, and the media layouts).
-All layouts support light and dark mode; Slidev's built-in layouts (`full`, `iframe`, `intro`,
-`none`, ...) also work. Ratios accept `1/3`, `2:1`, `40%` or `0.4`.
+right (likewise `appendix`, `end`, `fact`, `quote`, `section`, `statement`, and the media layouts);
+a `-right` layout takes the same options as its base layout. All layouts support light and dark
+mode; Slidev's built-in layouts (`full`, `iframe`, `intro`, `none`, ...) also work.
+
+Options go in the slide's frontmatter. Besides the options listed for each layout, every slide takes
+`class`, `kicker` and the [look options](#fine-tuning) (`surface`, `density`, ...), plus `background`
+(an image behind the slide, with a scrim). Value formats used below:
+
+- **Ratio:** a share of the width, as `1/3`, `2:1`, `40%` or `0.4` (clamped to 15-85%).
+- **CSS length:** e.g. `2rem`, `24px`.
+- **Image:** a URL, or a path in your `public/` folder (`/photo.jpg`).
+
+Images and videos placed directly in a `default` slide or a column (an `<img>` or `<video>` on its own
+line) shrink to the height left below the text instead of overflowing the slide:
+
+```md
+# Demo
+
+<video autoplay controls muted src="/demo.mp4" />
+```
 
 ### `agenda`
 
 Outline built from the deck's `section` slides; between sections, the upcoming one is highlighted.
 
-Options: `current` (`false`, or the 1-based item), `items`
+| Option    | Values                                    | Default                                     |
+| --------- | ----------------------------------------- | ------------------------------------------- |
+| `current` | `false` (no highlight), or a 1-based item | the upcoming section, once one has passed   |
+| `items`   | list of strings                           | the deck's `section` slides (see `section`) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/agenda-dark.png" />
@@ -214,7 +234,7 @@ Options: `current` (`false`, or the 1-based item), `items`
 ### `appendix`, `appendix-right`
 
 Backup slides divider; later slides are numbered A1, A2, ..., and `section` slides after it are
-neither numbered nor listed in the agenda.
+neither numbered nor listed in the agenda. No options of its own.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/appendix-dark.png" />
@@ -226,7 +246,9 @@ neither numbered nor listed in the agenda.
 Blank slide for [drag-and-drop](https://sli.dev/features/draggable) placement: wrap elements in
 `<v-drag>`, double-click them in the dev server, and positions are saved to the markdown.
 
-Options: `guides` (dot grid)
+| Option   | Values  | Default | Description                     |
+| -------- | ------- | ------- | ------------------------------- |
+| `guides` | boolean | `false` | Dot grid to help align elements |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/canvas-dark.png" />
@@ -235,7 +257,7 @@ Options: `guides` (dot grid)
 
 ### `center`
 
-Content centered on both axes.
+Content centered on both axes. No options of its own.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/center-dark.png" />
@@ -244,9 +266,13 @@ Content centered on both axes.
 
 ### `compare`
 
-A vs. B: a header above two labelled panels (`::left::`, `::right::`).
+A vs. B: a header (the default slot) above two labelled panels (`::left::`, `::right::`).
 
-Options: `emphasis`, `labels`, `ratio`
+| Option     | Values                              | Default | Description             |
+| ---------- | ----------------------------------- | ------- | ----------------------- |
+| `emphasis` | `left`, `none`, `right`             | `right` | Panel that is filled    |
+| `labels`   | two strings, e.g. `[Before, After]` | none    | Labels above the panels |
+| `ratio`    | ratio                               | `1/2`   | Share of the left panel |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/compare-dark.png" />
@@ -256,9 +282,18 @@ Options: `emphasis`, `labels`, `ratio`
 ### `cover`, `cover-right`
 
 Title slide with the Illinois wordmark (or your unit's official wordmark), authors, event and
-affiliation logos.
+affiliation logos: `# Title` and an optional subtitle paragraph. Usually set in the headmatter; the
+unit and affiliations come from [`themeConfig`](#options).
 
-Options: `authors`, `date`, `event`, `image`, `mark`, `pattern`
+| Option    | Values                                                    | Default                |
+| --------- | --------------------------------------------------------- | ---------------------- |
+| `authors` | names, or `{affiliation, email, name, url}` (or `author`) | none                   |
+| `date`    | string                                                    | none                   |
+| `event`   | string                                                    | none                   |
+| `image`   | image, shown in a panel beside the text                   | none (pattern instead) |
+| `mark`    | `block-i`, `formal`, `none`, `vertical`, `wordmark`       | `wordmark`             |
+| `pattern` | `dots`, `grid`, `lines`, `none`                           | the look's             |
+| `surface` | see [Fine-tuning](#fine-tuning)                           | `titleSurface`         |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/cover-dark.png" />
@@ -267,7 +302,7 @@ Options: `authors`, `date`, `event`, `image`, `mark`, `pattern`
 
 ### `default`
 
-Title and body.
+Title and body. No options of its own.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/default-dark.png" />
@@ -278,7 +313,14 @@ Title and body.
 
 Thanks / questions, with an optional QR code and sponsor logos.
 
-Options: `mark`, `pattern`, `qr`, `qrLabel`, `sponsors`, `sponsorsLabel`
+| Option          | Values                                       | Default                 |
+| --------------- | -------------------------------------------- | ----------------------- |
+| `mark`          | as in `cover`                                | `wordmark`              |
+| `pattern`       | as in `cover`                                | the look's              |
+| `qr`            | URL or text to encode                        | none                    |
+| `qrLabel`       | string                                       | `qr` without `https://` |
+| `sponsors`      | names or `{logo, logoDark, name, note, url}` | `themeConfig.sponsors`  |
+| `sponsorsLabel` | string                                       | `Supported by`          |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/end-dark.png" />
@@ -287,7 +329,7 @@ Options: `mark`, `pattern`, `qr`, `qrLabel`, `sponsors`, `sponsorsLabel`
 
 ### `fact`, `fact-right`
 
-Big numbers: `# 87%` and a label, or a row of `<Stat>`s.
+Big numbers: `# 87%` and a label, or a row of `<Stat>`s. No options of its own.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/fact-dark.png" />
@@ -296,9 +338,15 @@ Big numbers: `# 87%` and a label, or a row of `<Stat>`s.
 
 ### `figure`
 
-One large chart, diagram or screenshot with a caption and source.
+One large chart, diagram or screenshot with a caption and source. The figure is the `image` option
+or the content after the title (an image, Mermaid diagram, table, ...).
 
-Options: `alt`, `caption` (or `::caption::`), `image`, `source`
+| Option    | Values                                             | Default |
+| --------- | -------------------------------------------------- | ------- |
+| `alt`     | description of `image`                             | empty   |
+| `caption` | string (or the `::caption::` slot, which may cite) | none    |
+| `image`   | image                                              | none    |
+| `source`  | string, shown as a muted source line               | none    |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/figure-dark.png" />
@@ -307,9 +355,13 @@ Options: `alt`, `caption` (or `::caption::`), `image`, `source`
 
 ### `grid`
 
-Tiles: every top-level block after the title becomes a cell.
+Tiles: every top-level block after the title becomes a cell (wrap multi-part cells in a `<Card>` or
+`<div>`). Titles, kickers, `.il-lead` paragraphs and `.il-span-all` elements span every column.
 
-Options: `columns`, `gap`; `.il-lead` paragraphs and `.il-span-all` elements span every column.
+| Option    | Values          | Default    |
+| --------- | --------------- | ---------- |
+| `columns` | positive number | `3`        |
+| `gap`     | CSS length      | the look's |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/grid-dark.png" />
@@ -320,7 +372,14 @@ Options: `columns`, `gap`; `.il-lead` paragraphs and `.il-span-all` elements spa
 
 Full-bleed photo with overlaid text.
 
-Options: `alt`, `caption`, `fit`, `image`, `position`, `scrim`
+| Option     | Values                                                                         | Default       |
+| ---------- | ------------------------------------------------------------------------------ | ------------- |
+| `alt`      | description of the image                                                       | empty         |
+| `caption`  | string (e.g. a photo credit)                                                   | none          |
+| `fit`      | `contain`, `cover`                                                             | `cover`       |
+| `image`    | image (or `background`)                                                        | none          |
+| `position` | `bottom-left`, `bottom-right`, `center`, `top-left`, `top-right` (of the text) | `bottom-left` |
+| `scrim`    | `full`, `gradient`, `none` (shade behind the text)                             | `gradient`    |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/image-dark.png" />
@@ -330,10 +389,19 @@ Options: `alt`, `caption`, `fit`, `image`, `position`, `scrim`
 ### `media-left`, `media-right`, `image-left`, `image-right`, `iframe-left`, `iframe-right`
 
 Content beside media: `image`, `video`, `iframe` or anything in the `::media::` slot (the image and
-iframe layouts are shortcuts).
+iframe layouts are shortcuts). The side in the name is the side of the media.
 
-Options: `alt`, `caption`, `fit`, `frame` (`bleed`, `inset`), `iframe` (or `url`), `image`,
-`mediaBackground`, `ratio`, `video`
+| Option              | Values                                               | Default |
+| ------------------- | ---------------------------------------------------- | ------- |
+| `alt`               | description of the image (title of the iframe)       | empty   |
+| `caption`           | string, over the bottom of the media                 | none    |
+| `fit`               | `contain`, `cover`                                   | `cover` |
+| `frame`             | `bleed` (edge to edge), `inset` (inside the margins) | `bleed` |
+| `iframe` (or `url`) | `http(s)` URL of a page to embed                     | none    |
+| `image`             | image                                                | none    |
+| `mediaBackground`   | CSS color behind the media                           | none    |
+| `ratio`             | ratio (share of the media)                           | `1/2`   |
+| `video`             | video URL or path (plays muted, looped)              | none    |
 
 Embedded pages from other sites are sandboxed: they can run scripts, submit forms, open links in
 new tabs and play media, but they cannot navigate the deck away, show blocking dialogs or start
@@ -350,7 +418,10 @@ site are not isolated from the deck. A page that needs more goes into the `::med
 
 Speakers, team or collaborators.
 
-Options: `columns`, `people`
+| Option    | Values                                            | Default         |
+| --------- | ------------------------------------------------- | --------------- |
+| `columns` | positive number                                   | people, up to 4 |
+| `people`  | names, or `{affiliation, image, name, role, url}` | none            |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/people-dark.png" />
@@ -359,9 +430,12 @@ Options: `columns`, `people`
 
 ### `quote`, `quote-right`
 
-Pull quote.
+Pull quote: the slide content is the quote.
 
-Options: `author`, `role` (or `::attribution::`)
+| Option   | Values                                 | Default |
+| -------- | -------------------------------------- | ------- |
+| `author` | string (or the `::attribution::` slot) | none    |
+| `role`   | string, shown after the author         | none    |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/quote-dark.png" />
@@ -370,9 +444,8 @@ Options: `author`, `role` (or `::attribution::`)
 
 ### `references`
 
-Bibliography (see [Citations](#citations)).
-
-Options: `all`, `columns`, `fit`, `from`, `keys`, `to`
+Bibliography (see [Citations](#citations)); takes the options of [`<Bibliography>`](#bibliography)
+(`all`, `columns`, `fit`, `from`, `keys`, `to`).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/references-dark.png" />
@@ -381,9 +454,13 @@ Options: `all`, `columns`, `fit`, `from`, `keys`, `to`
 
 ### `section`, `section-right`
 
-Section divider, numbered automatically in agenda order (`hideInToc: true` sections are skipped).
+Section divider, numbered automatically in agenda order (sections with `hideInToc: true` are not
+counted and repeat the number of the section they are in).
 
-Options: `number`, `pattern`
+| Option    | Values                                           | Default    |
+| --------- | ------------------------------------------------ | ---------- |
+| `number`  | `false` (hidden), or a number or text (`3`, `A`) | automatic  |
+| `pattern` | as in `cover`                                    | the look's |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/section-dark.png" />
@@ -394,7 +471,9 @@ Options: `number`, `pattern`
 
 One big idea; `*emphasis*` in the title is highlighted.
 
-Options: `align: center`
+| Option  | Values   | Default                              |
+| ------- | -------- | ------------------------------------ |
+| `align` | `center` | left (right in the `-right` variant) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/statement-dark.png" />
@@ -403,9 +482,13 @@ Options: `align: center`
 
 ### `two-cols`, `two-cols-header`
 
-Two columns (default slot or `::left::`, and `::right::`), optionally below a header.
+Two columns (default slot or `::left::`, and `::right::`); in `two-cols-header`, the default slot is
+a header above them.
 
-Options: `align`, `ratio`
+| Option  | Values                                     | Default |
+| ------- | ------------------------------------------ | ------- |
+| `align` | `bottom`, `center`, `top` (of the columns) | `top`   |
+| `ratio` | ratio (share of the left column)           | `1/2`   |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/two-cols-dark.png" />
@@ -414,13 +497,37 @@ Options: `align`, `ratio`
 
 ## Components
 
-### `<Callout>`, `<Steps>`
+Props are written as attributes; bind non-string values with `:` (`:columns="2"`,
+`:items="['a', 'b']"`).
 
-Callout types: `important`, `note` (default), `question`, `tip` or `warning`. `<Steps>` shows a
-numbered process.
+### `<Bibliography>`
+
+Reference list, usable on any slide (see [Citations](#citations)).
+
+| Prop      | Values                                                | Default       |
+| --------- | ----------------------------------------------------- | ------------- |
+| `all`     | boolean: also list uncited entries                    | `false`       |
+| `columns` | number                                                | `1`           |
+| `fit`     | boolean: shrink the text to fit                       | `true`        |
+| `from`    | 1-based number of the first entry                     | first         |
+| `keys`    | cite keys (array, or separated by `,`, `;` or spaces) | cited entries |
+| `to`      | 1-based number of the last entry (inclusive)          | last          |
+
+### `<Callout>`, `<Steps>`
 
 `<Callout type="tip" title="Heads up">...</Callout>`,
 `<Steps :items="['Draft', 'Review']" :current="2" />`
+
+| Prop (`<Callout>`) | Values                                            | Default         |
+| ------------------ | ------------------------------------------------- | --------------- |
+| `title`            | string (`""` hides the label)                     | the type's name |
+| `type`             | `important`, `note`, `question`, `tip`, `warning` | `note`          |
+
+| Prop (`<Steps>`) | Values                                             | Default |
+| ---------------- | -------------------------------------------------- | ------- |
+| `current`        | 1-based step to highlight (later steps are dimmed) | none    |
+| `items`          | strings, or `{text, title}`                        | -       |
+| `vertical`       | boolean                                            | `false` |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/components/callout-dark.png" />
@@ -429,22 +536,56 @@ numbered process.
 
 ### `<Card>`
 
-Card: `accent`, `outline`, `panel` (default) or `plain`.
-
 `<Card label="Label" title="Title" tone="accent">...</Card>`
+
+| Prop    | Values                                                                   | Default |
+| ------- | ------------------------------------------------------------------------ | ------- |
+| `label` | string: small uppercase label above the title                            | none    |
+| `title` | string                                                                   | none    |
+| `tone`  | `accent` (accent rule on top), `outline`, `panel` (tinted fill), `plain` | `panel` |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/grid-dark.png" />
   <img alt="<Card>" src="./docs/screenshots/layouts/grid.png" width="640" />
 </picture>
 
+### `<Cite>`
+
+In-text citation, counted like `[@key]`: `<Cite keys="smith2024" locator="p. 3" />`.
+
+| Prop      | Values                                                | Default |
+| --------- | ----------------------------------------------------- | ------- |
+| `keys`    | cite keys (array, or separated by `,`, `;` or spaces) | -       |
+| `locator` | string such as `p. 3` (single key only)               | none    |
+
 ### `<Frame>`, `<IllinoisLogo>`, `<QrCode>`
 
-Image with rounded corners (or one large corner); official Illinois mark (`block-i`, `formal`,
-`vertical`, `wordmark`); QR code.
+Image with rounded corners (or one large corner); official Illinois mark; QR code (always dark on
+light, so phones can scan it in dark mode).
 
 `<Frame src="/photo.jpg" aspect="4/3" />`, `<IllinoisLogo kind="wordmark" />`,
 `<QrCode value="https://illinois.edu" />`
+
+| Prop (`<Frame>`) | Values                                                     | Default     |
+| ---------------- | ---------------------------------------------------------- | ----------- |
+| `alt`            | string                                                     | empty       |
+| `aspect`         | aspect ratio, e.g. `4/3`                                   | the image's |
+| `caption`        | string                                                     | none        |
+| `corner`         | `all`, `none`, or one large corner: `bl`, `br`, `tl`, `tr` | `all`       |
+| `fit`            | `contain`, `cover`                                         | `cover`     |
+| `height`         | CSS length                                                 | auto        |
+| `src`            | image                                                      | -           |
+
+| Prop (`<IllinoisLogo>`) | Values                                                    | Default   |
+| ----------------------- | --------------------------------------------------------- | --------- |
+| `height`                | CSS length (or size it with a class)                      | auto      |
+| `kind`                  | `block-i`, `formal`, `vertical`, `wordmark`               | `block-i` |
+| `variant`               | `auto` (matches the background), `blue`, `full`, `orange` | `auto`    |
+
+| Prop (`<QrCode>`) | Values      | Default |
+| ----------------- | ----------- | ------- |
+| `size`            | CSS length  | `9rem`  |
+| `value`           | URL or text | -       |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/components/frame-logo-qr-dark.png" />
@@ -455,7 +596,14 @@ Image with rounded corners (or one large corner); official Illinois mark (`block
 
 Animated LaTeX, like Magic Move for code: each click morphs the equation into the next step.
 
-`<MathMorph :steps="['(a + b)^2', 'a^2 + 2ab + b^2']" />` (`at`, `display`, `duration`)
+`<MathMorph :steps="['(a + b)^2', 'a^2 + 2ab + b^2']" />`
+
+| Prop       | Values                                    | Default |
+| ---------- | ----------------------------------------- | ------- |
+| `at`       | click of the first morph (`+1`, `3`, ...) | `+1`    |
+| `display`  | boolean: display math (centered, larger)  | `true`  |
+| `duration` | milliseconds                              | `700`   |
+| `steps`    | LaTeX strings                             | -       |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/components/math-morph-dark.png" />
@@ -464,9 +612,14 @@ Animated LaTeX, like Magic Move for code: each click morphs the equation into th
 
 ### `<Stat>`
 
-Key number with a label and note.
+Key number with a label and note: `<Stat value="87%" label="passed" note="Fall 2026" />`.
 
-`<Stat value="87%" label="passed" note="Fall 2026" />`
+| Prop     | Values                                         | Default |
+| -------- | ---------------------------------------------- | ------- |
+| `accent` | boolean: accent color (`false`: heading color) | `true`  |
+| `label`  | string (or the default slot)                   | none    |
+| `note`   | string: small source or context line           | none    |
+| `value`  | number or short text                           | -       |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/components/stat-dark.png" />
@@ -522,6 +675,29 @@ Everything Slidev offers works with the theme; the example deck demonstrates cli
 highlighting, Magic Move, live code (`{monaco-run}`), morphing LaTeX (`<MathMorph>`), Mermaid,
 Iconify icons, presenter notes and drawing. See the [Slidev documentation](https://sli.dev/guide/) for details.
 
+The theme adjusts two details:
+
+- **Click order:** a `v-click`, `v-after` or `v-mark` inside an element that is itself revealed by a
+  click (such as a `<v-clicks>` item) counts after that element, so relative clicks follow the
+  order of the slide. Below, the mark comes on the third click and the last item on the fourth:
+
+  ```md
+  <v-clicks>
+
+  - First click
+  - Second click, then <span v-mark.underline>marked</span> on the third
+  - Fourth click
+
+  </v-clicks>
+  ```
+
+  An absolute click there (`v-mark.underline="3"`) also counts: the items after it follow it, here
+  on the fourth click. Outside such elements, absolute clicks keep Slidev's behavior and do not
+  move the relative ones.
+
+- **Mark colors:** `v-mark` annotations use the accent color (highlights a translucent one) unless
+  they set their own color (`v-mark.red`, or a `color` or `class` option).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/features/clicks-dark.png" />
   <img alt="Click animations" src="./docs/screenshots/features/clicks.png" width="640" />
@@ -576,6 +752,7 @@ Project structure (cross-directory imports use the `#assets/`, `#citations/`, `#
 - `example.bib`, `example.md`: example deck (also the source of the screenshots)
 - `internal/`: code shared by layouts and components
   - `citations.ts`: client-side citation state and formatting
+  - `clicks.ts`: click order and default colors of Slidev's click directives
   - `theme.ts`: options, looks, per-slide state and helpers
   - `*.vue`: layout building blocks (layout root, kicker, pattern, media split, brand logos)
 - `layouts/`: slide layouts
@@ -583,7 +760,7 @@ Project structure (cross-directory imports use the `#assets/`, `#citations/`, `#
   - `screenshots.ts`: exports the README screenshots
   - `typecheck.ts`: type-checks the theme, ignoring errors inside dependencies
 - `setup/`: Slidev setup hooks (markdown transformer, Mermaid, Shiki highlighting themes, UnoCSS, Vite
-  plugins)
+  plugins, Vue app)
 - `slide-top.vue`: per-slide footer and references
 - `styles/`: base typography, components, layouts, looks and design tokens
 
