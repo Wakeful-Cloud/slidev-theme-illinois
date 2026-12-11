@@ -17,7 +17,7 @@ const style = computed(() => {
   const count = Number(columns ?? 3);
 
   return {
-    gridTemplateColumns: `repeat(${count > 0 ? count : 3}, minmax(0, 1fr))`,
+    gridTemplateColumns: `repeat(${Number.isInteger(count) && count > 0 ? count : 3}, minmax(0, 1fr))`,
     ...(typeof gap === "number" || typeof gap === "string" ? {gap: String(gap)} : {}),
   };
 });

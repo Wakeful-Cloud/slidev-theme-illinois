@@ -52,7 +52,9 @@ const people = computed<Person[]>(() => {
 
 const columns = computed(() => {
   const value = Number(frontmatter.value["columns"]);
-  return value > 0 ? value : Math.min(Math.max(people.value.length, 1), 4);
+  return Number.isInteger(value) && value > 0
+    ? value
+    : Math.min(Math.max(people.value.length, 1), 4);
 });
 
 /**

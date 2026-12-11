@@ -1,11 +1,18 @@
 /**
  * @file Adjustments to Slidev's click directives (`v-click`, `v-after`, `v-click-hide`, `v-mark`):
- * nested directives are resolved in document order (and nested absolute clicks count in the
- * sequence), and `v-mark` annotations without a color of their own use the theme's accent.
+ * nested directives are resolved in document order (and nested absolute clicks reserve their click),
+ * and `v-mark` annotations without a color of their own use the theme's accent.
  */
 
-import type {ClicksContext} from "@slidev/types";
-import {type App, type DirectiveBinding, isVNode, type ObjectDirective, type VNode} from "vue";
+import type {ClicksContext, ClicksInfo} from "@slidev/types";
+import {
+  type App,
+  computed,
+  type DirectiveBinding,
+  isVNode,
+  type ObjectDirective,
+  type VNode,
+} from "vue";
 
 /**
  * A directive's `mounted` hook
@@ -53,34 +60,61 @@ const MARK_OPTION = /^(?:delay|op|opacity)-?\d*$/u;
 const CLICKS_CONTEXT = "$$slidev-clicks-context";
 
 /**
- * Click gap registered by `advanceTo` for an element
+ * A click reserved by an absolute click nested in a click element
  */
-interface Gap {
+interface Reservation {
   /**
-   * Click context the gap is registered in
+   * Reserved click
    */
-  context: ClicksContext;
+  at: number;
 
   /**
-   * Identifier of the gap in the context
+   * Click context the click is reserved in
    */
-  id: string;
+  context: ClicksContext;
 }
 
 /**
- * Click gaps registered for nested absolute clicks, by element
+ * Reserved clicks per click context, with the number of directives reserving each
  */
-const gaps = new WeakMap<Element, Gap>();
+const reservations = new WeakMap<ClicksContext, Map<number, number>>();
 
 /**
- * Number of click gaps registered so far (makes their identifiers unique)
+ * Reservation made by an element's directive
  */
-let gapCount = 0;
+const reservedBy = new WeakMap<Element, Reservation>();
 
 /**
  * Directives waiting for an enclosing click element to register first, by that element
  */
 const pending = new WeakMap<Element, (() => void)[]>();
+
+/**
+ * Elements whose click directive has registered (a directive mounted later, e.g. behind `v-if`,
+ * must not wait for them)
+ */
+const registered = new WeakSet<Element>();
+
+/**
+ * A component instance as Slidev's `directiveInject` reads it (`provides` is not part of Vue's
+ * public types)
+ */
+interface ProvidingInstance {
+  /**
+   * Parent instance
+   */
+  parent: ProvidingInstance | null;
+
+  /**
+   * Values provided to this instance and its descendants
+   */
+  provides?: Record<string, unknown>;
+
+  /**
+   * Rendered vnode tree
+   */
+  subTree: VNode;
+}
 
 /**
  * Path of vnodes from `vnode` down to the element vnode rendering `target`
@@ -128,8 +162,15 @@ const vnodePath = (vnode: VNode, target: Element): VNode[] | undefined => {
  * @returns The enclosing element, or `undefined` if there is none
  */
 const clickAncestor = (el: Element, binding: DirectiveBinding, clicks: Set<unknown>) => {
-  const root = binding.instance?.$.subTree;
-  const path = root === undefined ? undefined : vnodePath(root, el);
+  // Search from the component that provides the slide's click context, so directives in a
+  // component's own template find click elements of the slide around the component
+  let instance = binding.instance?.$ as ProvidingInstance | undefined;
+  const context = instance?.provides?.[CLICKS_CONTEXT];
+  while (instance?.parent && instance.parent.provides?.[CLICKS_CONTEXT] === context) {
+    instance = instance.parent;
+  }
+
+  const path = instance === undefined ? undefined : vnodePath(instance.subTree, el);
 
   const ancestor = path?.findLast(vnode => vnode.dirs?.some(dir => clicks.has(dir.dir)) === true)
     ?.el as unknown;
@@ -183,35 +224,214 @@ const absoluteClick = (binding: DirectiveBinding) => {
  * @returns The click context, or `undefined` outside slides
  */
 const clicksContext = (binding: DirectiveBinding) => {
-  // Read like Slidev's own `directiveInject`: `provides` is not part of Vue's public types
-  const instance = binding.instance?.$ as {provides?: Record<string, unknown>} | undefined;
+  const instance = binding.instance?.$ as ProvidingInstance | undefined;
   const context = instance?.provides?.[CLICKS_CONTEXT] as {value?: ClicksContext} | undefined;
   return context?.value;
 };
 
 /**
- * Make an absolute click nested in a click element count in the slide's sequence: later relative
- * clicks come after it (Slidev ignores absolute clicks when it numbers relative ones, so in a
- * `<v-clicks>` list, the item after `v-mark="3"` would also appear on click 3)
+ * Whether a click value is relative (`+1`, `-1`, or none, which Slidev reads as `+1`)
+ * @param at Click value
+ * @returns Whether the value is relative
+ */
+const isRelative = (at: unknown) =>
+  at === undefined ||
+  at === null ||
+  at === true ||
+  at === "true" ||
+  (typeof at === "string" && /^[+-]/u.test(at));
+
+/**
+ * Step of a relative click value
+ * @param at Click value
+ * @returns The step (`+1` is 1), or `undefined` for absolute values and ranges
+ */
+const relativeStep = (at: unknown) => {
+  if (at === undefined || at === null || at === true || at === "true") {
+    return 1;
+  }
+  return typeof at === "string" && /^[+-]\d+$/u.test(at) ? Number(at) : undefined;
+};
+
+/**
+ * Move a click Slidev computed past the reserved clicks, so relative clicks fill the clicks that
+ * nested absolute clicks have not reserved
+ * @param natural Click computed by Slidev
+ * @param reserved Reserved clicks
+ * @returns Click
+ */
+const remap = (natural: number, reserved: Map<number, number>) => {
+  let result = natural;
+  for (const at of [...reserved.keys()].toSorted((a, b) => a - b)) {
+    if (at <= result) {
+      result += 1;
+    }
+  }
+  return result;
+};
+
+/**
+ * Move a relative click's info past the reserved clicks
+ * @param info Info computed by Slidev
+ * @param reserved Reserved clicks
+ * @param context Click context
+ * @returns Adjusted info (`delta` is kept: Slidev numbers the following clicks from it)
+ */
+const shift = (
+  info: ClicksInfo | null,
+  reserved: Map<number, number>,
+  context: ClicksContext,
+): ClicksInfo | null => {
+  if (info === null) {
+    return info;
+  }
+
+  const start = remap(info.start, reserved);
+  const end = Number.isFinite(info.end) ? remap(info.end, reserved) : info.end;
+  const max = remap(info.max, reserved);
+  if (start === info.start && end === info.end && max === info.max) {
+    return info;
+  }
+
+  return {
+    ...info,
+    currentOffset: computed(() => context.current - start),
+    end,
+    isActive: computed(() => context.current >= start && context.current < end),
+    isCurrent: computed(() => context.current === start),
+    max,
+    start,
+  };
+};
+
+/**
+ * Reserved clicks of a click context; the first call makes the context's relative clicks skip them
+ * @param context Click context
+ * @returns Reserved clicks
+ */
+const reservationsOf = (context: ClicksContext) => {
+  const existing = reservations.get(context);
+  if (existing !== undefined) {
+    return existing;
+  }
+
+  const reserved = new Map<number, number>();
+  reservations.set(context, reserved);
+
+  // Infos handed out below (already moved past the reserved clicks)
+  const handedOut = new WeakSet<object>();
+
+  /**
+   * Remember an info handed out
+   * @param info Info
+   * @returns The same info
+   */
+  const handOut = (info: ClicksInfo | null) => {
+    if (info !== null) {
+      handedOut.add(info);
+    }
+    return info;
+  };
+
+  // Slidev's `calculate` calls these through the context object, so replacing them covers every
+  // directive and component (including `<v-clicks>` items and `<MathMorph>`)
+  const {calculateRange, calculateSince, register} = context;
+  context.calculateSince = (at, size) => {
+    const info = calculateSince(at, size);
+    return handOut(isRelative(at) ? shift(info, reserved, context) : info);
+  };
+  context.calculateRange = at => {
+    const info = calculateRange(at);
+    return handOut(Array.isArray(at) && isRelative(at[0]) ? shift(info, reserved, context) : info);
+  };
+
+  // `<v-click-gap>` (also the one closing every `<v-clicks>`) registers a last click it computed
+  // from the running offset itself; move it past the reserved clicks too, or the slide would end
+  // before its last blank clicks
+  context.register = (el, info) => {
+    const own = info === null || handedOut.has(info);
+    register(el, own ? info : {...info, max: remap(info.max, reserved)});
+  };
+  return reserved;
+};
+
+/**
+ * Reserve the click of an absolute click nested in a click element, so later relative clicks skip
+ * it (Slidev ignores absolute clicks when it numbers relative ones, so in a `<v-clicks>` list, the
+ * item after `v-mark="3"` would also appear on click 3). A click that relative clicks have
+ * already reached is not reserved (it would only leave a hole later on). Call it before the
+ * directive registers its own click
  * @param el Element of the directive
  * @param binding Directive binding
  */
-const advanceTo = (el: Element, binding: DirectiveBinding) => {
+const reserve = (el: Element, binding: DirectiveBinding) => {
   const at = absoluteClick(binding);
   const context = clicksContext(binding);
-  if (at === undefined || context === undefined) {
+
+  // `v-click="3"` and `v-mark="3"` on one element share its click (Slidev keys clicks by element),
+  // and a second reservation would outlive the element: only the first is released on unmount
+  if (at === undefined || context === undefined || reservedBy.has(el)) {
     return;
   }
 
-  // A gap of the missing clicks, like Slidev's `<v-click-gap>`
-  const delta = at - context.currentOffset;
-  if (delta <= 0) {
+  // Other reservations do not count as reached: `v-mark="7"` after `v-click="9"` still reserves 7
+  const reached = [...context.maxMap]
+    .filter(([key]) => typeof key === "string" || !reservedBy.has(key))
+    .map(([, max]) => max);
+  if (at <= Math.max(0, ...reached)) {
     return;
   }
-  gapCount += 1;
-  const id = `il-click-gap-${gapCount}`;
-  context.register(id, {delta, max: at});
-  gaps.set(el, {context, id});
+
+  const reserved = reservationsOf(context);
+  reserved.set(at, (reserved.get(at) ?? 0) + 1);
+  reservedBy.set(el, {at, context});
+};
+
+/**
+ * Turn a relative click nested in a click element into an absolute one after the element's nested
+ * clicks when Slidev numbered those first: `<v-clicks depth="2">` numbers an item's sub-items
+ * before the item, so a relative click in the item's own text would land on the first sub-item.
+ * The absolute click is then reserved like any other
+ * @param ancestor Enclosing click element (already registered)
+ * @param binding Directive binding
+ * @returns The binding to use
+ */
+const afterNestedClicks = (ancestor: Element, binding: DirectiveBinding): DirectiveBinding => {
+  const value: unknown = binding.value;
+  const object = typeof value === "object" && value !== null && !Array.isArray(value);
+  const step = relativeStep(object ? (value as Record<string, unknown>)["at"] : value);
+  const context = clicksContext(binding);
+  if (step === undefined || step < 1 || context === undefined) {
+    return binding;
+  }
+
+  // Highest relative click registered inside the enclosing element so far (absolute clicks keep
+  // their own place)
+  const nested = [...context.maxMap]
+    .filter(
+      ([key]) =>
+        key instanceof Element &&
+        key !== ancestor &&
+        ancestor.contains(key) &&
+        !reservedBy.has(key),
+    )
+    .map(([, max]) => max);
+  const last = Math.max(0, ...nested);
+
+  // Where Slidev would put the click; only a collision needs the absolute click
+  const reserved = reservations.get(context);
+  const natural = context.currentOffset + step;
+  const expected = reserved === undefined ? natural : remap(natural, reserved);
+  if (last < expected) {
+    return binding;
+  }
+
+  // The first free click after them (`reserve` then reserves it)
+  let at = last + step;
+  while (reserved?.has(at) === true) {
+    at += 1;
+  }
+  return {...binding, value: object ? {...(value as Record<string, unknown>), at} : at};
 };
 
 /**
@@ -219,6 +439,8 @@ const advanceTo = (el: Element, binding: DirectiveBinding) => {
  * after that element's own hook
  * @param hook Original hook
  * @param clicks Click directives
+ * @param isClick Whether the directive is a click directive (directives inside its element wait
+ * for it)
  * @param transform Adjusts the binding before it is passed to the original hook
  * @returns Wrapped hook
  */
@@ -226,6 +448,7 @@ const ordered =
   (
     hook: MountedHook,
     clicks: Set<unknown>,
+    isClick: boolean,
     transform: (binding: DirectiveBinding) => DirectiveBinding = binding => binding,
   ): MountedHook =>
   (el, binding, vnode, prevVNode) => {
@@ -237,12 +460,18 @@ const ordered =
     const ancestor = binding.arg === "" ? undefined : clickAncestor(el, binding, clicks);
 
     const run = () => {
-      hook(el, transform(binding), vnode, prevVNode);
+      const placed = ancestor === undefined ? binding : afterNestedClicks(ancestor, binding);
       if (ancestor !== undefined) {
-        advanceTo(el, binding);
+        reserve(el, placed);
+      }
+      hook(el, transform(placed), vnode, prevVNode);
+      if (!isClick) {
+        return;
       }
 
-      // Directives inside this element waited for it to register
+      // Directives inside this element waited for its click to register (only click directives
+      // release them: a `v-mark` on the same element may run first)
+      registered.add(el);
       const waiting = pending.get(el) ?? [];
       pending.delete(el);
       for (const next of waiting) {
@@ -250,7 +479,9 @@ const ordered =
       }
     };
 
-    if (ancestor === undefined) {
+    // An enclosing element that has already registered (this directive mounted later, e.g.
+    // behind `v-if`) releases nothing anymore
+    if (ancestor === undefined || registered.has(ancestor)) {
       run();
       return;
     }
@@ -258,19 +489,27 @@ const ordered =
   };
 
 /**
- * Wrap a directive's `unmounted` hook to remove the gap `advanceTo` registered for its element
+ * Wrap a directive's `unmounted` hook to release the click its element reserved
  * @param hook Original hook
  * @returns Wrapped hook
  */
-const withGapRemoval =
+const withRelease =
   (hook: UnmountedHook | undefined): UnmountedHook =>
   (el, binding, vnode, prevVNode) => {
     hook?.(el, binding, vnode, prevVNode);
 
-    const gap = gaps.get(el);
-    if (gap !== undefined) {
-      gap.context.unregister(gap.id);
-      gaps.delete(el);
+    const reservation = reservedBy.get(el);
+    if (reservation === undefined) {
+      return;
+    }
+    reservedBy.delete(el);
+
+    const reserved = reservations.get(reservation.context);
+    const count = reserved?.get(reservation.at) ?? 0;
+    if (count > 1) {
+      reserved?.set(reservation.at, count - 1);
+    } else {
+      reserved?.delete(reservation.at);
     }
   };
 
@@ -298,9 +537,10 @@ export const setupClicks = (app: App) => {
       directive.mounted = ordered(
         directive.mounted,
         clicks,
+        CLICK_DIRECTIVES.includes(name),
         name === "mark" ? markBinding : undefined,
       );
-      directive.unmounted = withGapRemoval(directive.unmounted);
+      directive.unmounted = withRelease(directive.unmounted);
     }
   }
 };

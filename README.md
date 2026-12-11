@@ -358,10 +358,10 @@ or the content after the title (an image, Mermaid diagram, table, ...).
 Tiles: every top-level block after the title becomes a cell (wrap multi-part cells in a `<Card>` or
 `<div>`). Titles, kickers, `.il-lead` paragraphs and `.il-span-all` elements span every column.
 
-| Option    | Values          | Default    |
-| --------- | --------------- | ---------- |
-| `columns` | positive number | `3`        |
-| `gap`     | CSS length      | the look's |
+| Option    | Values           | Default    |
+| --------- | ---------------- | ---------- |
+| `columns` | positive integer | `3`        |
+| `gap`     | CSS length       | the look's |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/layouts/grid-dark.png" />
@@ -420,7 +420,7 @@ Speakers, team or collaborators.
 
 | Option    | Values                                            | Default         |
 | --------- | ------------------------------------------------- | --------------- |
-| `columns` | positive number                                   | people, up to 4 |
+| `columns` | positive integer                                  | people, up to 4 |
 | `people`  | names, or `{affiliation, image, name, role, url}` | none            |
 
 <picture>
@@ -679,7 +679,8 @@ The theme adjusts two details:
 
 - **Click order:** a `v-click`, `v-after` or `v-mark` inside an element that is itself revealed by a
   click (such as a `<v-clicks>` item) counts after that element, so relative clicks follow the
-  order of the slide. Below, the mark comes on the third click and the last item on the fourth:
+  order of the slide (in an item with nested items, after those, which `<v-clicks depth>` numbers
+  first). Below, the mark comes on the third click and the last item on the fourth:
 
   ```md
   <v-clicks>
@@ -691,10 +692,11 @@ The theme adjusts two details:
   </v-clicks>
   ```
 
-  An absolute click there (`v-mark.underline="3"`) also counts: the items after it follow it, here
-  on the fourth click. Outside such elements, absolute clicks keep Slidev's behavior and do not
-  move the relative ones. Components that count clicks themselves (`<MathMorph>`,
-  `<v-click-gap>`, `<v-switch>`) keep Slidev's order.
+  An absolute click there (`v-mark.underline="3"`) reserves its click: relative clicks skip it, so
+  the last item comes on the fourth click. Clicks that come later stay free for the list, e.g. a
+  `<span v-click="11">` in the 9th of 10 items leaves the items on 1 to 10. Outside such elements,
+  absolute clicks keep Slidev's behavior and do not move the relative ones. Components that count
+  clicks themselves (`<MathMorph>`, `<v-click-gap>`, `<v-switch>`) keep Slidev's order.
 
 - **Mark colors:** `v-mark` annotations use the accent color (highlights a translucent one) unless
   they set their own color (`v-mark.red`, or a `color` or `class` option).

@@ -480,6 +480,33 @@ next to a timer and the next slide.
 -->
 
 ---
+kicker: "v-clicks depth, numbered clicks"
+---
+
+# Each item names the click it appears on
+
+<v-clicks depth="2">
+
+- Click 1
+  - Click 2
+  - Click 3
+- Click 4
+  - Click 5, then <span v-click="9">click 9</span>
+  - Click 6, then <span v-mark.circle="7">click 7</span>
+- Click 8: relative clicks skip the numbers that nested numbered clicks reserve
+
+</v-clicks>
+
+<p v-click>Click 10</p>
+
+<v-clicks depth="2">
+
+- Click 11
+  - Click 12
+
+</v-clicks>
+
+---
 kicker: "v-motion, transition: fade-out"
 transition: fade-out
 ---
